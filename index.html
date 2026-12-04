@@ -274,6 +274,236 @@
     }
 
     /* =========================================================
+       MINIMIZE NOTEBOOK TO VIEW BACKGROUND PICS
+       ========================================================= */
+    .minimize-notebook-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 95;
+      background: rgba(253, 251, 247, 0.96);
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.08rem;
+      color: var(--ink-black);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .minimize-notebook-btn.visible {
+      display: inline-flex;
+    }
+
+    .minimize-notebook-btn:hover {
+      background: #fff3cd;
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .notebook-wrapper.minimized {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.82) translateY(40px);
+    }
+
+    body.viewing-bg-pics #background-stack {
+      pointer-events: auto;
+      z-index: 20;
+    }
+
+    body.viewing-bg-pics .stacked-photo {
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    body.viewing-bg-pics .stacked-photo:hover {
+      transform: scale(1.16) rotate(0deg) !important;
+      z-index: 80 !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .bg-view-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: rgba(253, 251, 247, 0.96);
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 4px 4px 0px var(--ink-black);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.15rem;
+      color: var(--ink-black);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    body.viewing-bg-pics .bg-view-banner {
+      display: flex;
+      animation: springPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =========================================================
+       FINAL SCREEN: STORY PAGES SUMMARY BROWSER
+       ========================================================= */
+    .final-actions-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn-summary-outline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      background: #fff;
+      color: #7c3f29;
+      border: 2px solid #9e5a40;
+      box-shadow: 0 4px 12px rgba(140, 90, 69, 0.14);
+      padding: 12px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-summary-outline:hover {
+      background: #fff6ed;
+      transform: translateY(-2px);
+    }
+
+    .summary-browser-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #d9b8a7;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(124, 63, 41, 0.12);
+      animation: springPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .summary-browser-panel.open {
+      display: block;
+    }
+
+    .summary-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #d9b8a7;
+      flex-wrap: wrap;
+    }
+
+    .summary-page-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .summary-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #9e5a40;
+      background: #fff;
+      color: #7c3f29;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .summary-pill.active {
+      background: #9e5a40;
+      color: #fff;
+    }
+
+    .summary-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-thumb-box {
+      background: #fffdf9;
+      border: 1.5px solid #e3c8b8;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .summary-thumb-box img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #faf6f2;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .summary-thumb-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7c3f29;
+    }
+
+    .summary-text-block {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #3a2c27;
+      background: #fff9f4;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 3.5px solid #9e5a40;
+    }
+
+    .summary-arrow-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .summary-step-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #9e5a40;
+      background: #fff;
+      color: #7c3f29;
+      cursor: pointer;
+    }
+
+    .summary-step-btn:hover {
+      background: #fff2e6;
+    }
+
+    /* =========================================================
        NOTEBOOK PAPER CONTAINER
        ========================================================= */
     .notebook-wrapper {
@@ -942,6 +1172,17 @@
     <span id="music-status-label">Music On</span>
   </button>
 
+  <!-- MINIMIZE / RESTORE NOTEBOOK TO VIEW BACKGROUND PICS -->
+  <button class="minimize-notebook-btn" id="toggle-minimize-btn" title="Minimize card to see background photos">
+    <span id="minimize-btn-icon">🖼️</span>
+    <span id="minimize-btn-label">View Background Pics</span>
+  </button>
+
+  <div class="bg-view-banner" id="bg-view-banner">
+    <span>✨ Hover or tap any photo to zoom</span>
+    <button type="button" class="visited-pill-btn" id="restore-notebook-btn" style="background:#ffeb99;">Restore Card</button>
+  </div>
+
   <!-- MAIN NOTEBOOK CONTAINER -->
   <main class="notebook-wrapper" id="notebook-card">
 
@@ -949,10 +1190,10 @@
     <section class="screen active" id="screen-welcome">
       <div class="welcome-box">
         <h1 class="welcome-title">Merry Christmas ky!</h1>
-        <p class="welcome-sub">Miguel has given you a Christmas gift.</p>
+        <p class="welcome-sub">usto mo chuychuy na gift? hehe open mo.</p>
         <button class="gift-btn" id="open-gift-btn" aria-label="Open Christmas Gift">
           <span class="gift-icon">🎁</span>
-          <span class="gift-hint">usto mo chuychuy na gift? hehe open mo.</span>
+          <span class="gift-hint">open gift</span>
         </button>
       </div>
     </section>
@@ -977,7 +1218,7 @@
       <p class="story-caption" id="story-page-text"></p>
 
       <div class="actions-row">
-        <button class="btn btn-primary" id="done-reading-btn">Done Reading &rarr;</button>
+        <button class="btn btn-primary" id="done-reading-btn">Done Reading →</button>
       </div>
     </section>
 
@@ -1012,7 +1253,7 @@
       </div>
     </section>
 
-    <!-- STEP 7 & 8: HEARTFELT MESSAGE & VIDEO BUTTON -->
+    <!-- STEP 7 & 8: HEARTFELT MESSAGE, VIDEO BUTTON & STORY SUMMARY BROWSER -->
     <section class="screen" id="screen-final">
       <div class="heartfelt-content">
         <span class="heartfelt-highlight">Actually, the wimpy kid also wants to change this story...</span>
@@ -1022,8 +1263,40 @@
         <p>
           <strong>Joy... rather, Kyla</strong>, this might not be anything much... this might be also quite a little bit late... but the wimpy kid would like to give you just a short message.
         </p>
-        <div style="text-align: center; margin-top: 28px;">
+
+        <div class="final-actions-bar">
           <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
+          <button type="button" class="btn-summary-outline" id="toggle-summary-btn">📖 Browse Story Summary</button>
+        </div>
+
+        <!-- Expandable Story Pages Summary Browser -->
+        <div class="summary-browser-panel" id="summary-browser-panel">
+          <div class="summary-nav-row">
+            <strong style="color:#7c3f29; font-size:1rem;">Story Recap</strong>
+            <div class="summary-page-pills" id="summary-page-pills"></div>
+          </div>
+
+          <div class="summary-card-grid">
+            <div class="summary-thumb-box">
+              <img id="summary-page-img" src="" alt="Story Page" />
+              <div class="summary-thumb-label" id="summary-page-label">Story Page</div>
+            </div>
+            <div class="summary-thumb-box">
+              <img id="summary-reveal-img" src="" alt="Memory Reveal" />
+              <div class="summary-thumb-label" id="summary-reveal-label">Memory Unlocked</div>
+            </div>
+          </div>
+
+          <div class="summary-text-block">
+            <p id="summary-story-text" style="margin-bottom:8px;"></p>
+            <p id="summary-answer-text" style="margin-bottom:0; color:#5c453d; font-size:0.92rem;"></p>
+          </div>
+
+          <div class="summary-arrow-controls">
+            <button type="button" class="summary-step-btn" id="summary-prev-btn">← Prev Page</button>
+            <span id="summary-counter" style="font-size:0.9rem; font-weight:600; color:#7c3f29;">Page 1 of 3</span>
+            <button type="button" class="summary-step-btn" id="summary-next-btn">Next Page →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1047,7 +1320,7 @@
         </div>
         <div class="reveal-explanation" id="reveal-answer-text"></div>
         <div class="actions-row">
-          <button class="btn btn-primary" id="next-page-btn">Continue &rarr;</button>
+          <button class="btn btn-primary" id="next-page-btn">Continue →</button>
         </div>
       </div>
     </div>
@@ -1058,7 +1331,7 @@
     <div class="video-modal-card">
       <div class="video-header">
         <span>A Message For You</span>
-        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">&times;</button>
+        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">×</button>
       </div>
       <div class="video-aspect">
         <iframe
@@ -1559,6 +1832,7 @@
       });
 
       stackedPhotoCount++;
+      updateMinimizeButtonVisibility();
     }
 
     // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
@@ -1639,6 +1913,93 @@
         triggerBubbleMessage("you have chosen no as answer, proceeding to the next page");
         proceedWithFiveSecondDelay(true);
       }
+    });
+
+    /* =========================================================================
+       MINIMIZE / RESTORE NOTEBOOK TO VIEW BACKGROUND PICS
+       ========================================================================= */
+    const toggleMinimizeBtn = document.getElementById("toggle-minimize-btn");
+    const minimizeBtnIcon = document.getElementById("minimize-btn-icon");
+    const minimizeBtnLabel = document.getElementById("minimize-btn-label");
+    const restoreNotebookBtn = document.getElementById("restore-notebook-btn");
+    let isNotebookMinimized = false;
+
+    function updateMinimizeButtonVisibility() {
+      // Show minimize button once at least 1 background photo is stacked (or anytime after Step 1)
+      if (stackedPhotoCount > 0) {
+        toggleMinimizeBtn.classList.add("visible");
+      }
+    }
+
+    function setNotebookMinimized(minimized) {
+      isNotebookMinimized = minimized;
+      if (isNotebookMinimized) {
+        notebookCard.classList.add("minimized");
+        document.body.classList.add("viewing-bg-pics");
+        minimizeBtnIcon.textContent = "📖";
+        minimizeBtnLabel.textContent = "Back to Story";
+      } else {
+        notebookCard.classList.remove("minimized");
+        document.body.classList.remove("viewing-bg-pics");
+        minimizeBtnIcon.textContent = "🖼️";
+        minimizeBtnLabel.textContent = "View Background Pics";
+      }
+    }
+
+    toggleMinimizeBtn.addEventListener("click", () => {
+      setNotebookMinimized(!isNotebookMinimized);
+    });
+
+    restoreNotebookBtn.addEventListener("click", () => {
+      setNotebookMinimized(false);
+    });
+
+    /* =========================================================================
+       STORY SUMMARY BROWSER (AT FINAL VIDEO MESSAGE SCREEN)
+       ========================================================================= */
+    const toggleSummaryBtn = document.getElementById("toggle-summary-btn");
+    const summaryBrowserPanel = document.getElementById("summary-browser-panel");
+    const summaryPagePills = document.getElementById("summary-page-pills");
+    let summaryIndex = 0;
+
+    function renderSummaryPage(idx) {
+      const total = STORY_CONFIG.pages.length;
+      summaryIndex = (idx + total) % total;
+      const page = STORY_CONFIG.pages[summaryIndex];
+
+      document.getElementById("summary-page-img").src = page.pageImage;
+      document.getElementById("summary-page-label").textContent = `Page ${summaryIndex + 1} Illustration`;
+      document.getElementById("summary-reveal-img").src = page.revealImage;
+      document.getElementById("summary-reveal-label").textContent = page.revealCaption || `Page ${summaryIndex + 1} Memory`;
+      document.getElementById("summary-story-text").textContent = page.pageText;
+      document.getElementById("summary-answer-text").textContent = `Note: ${page.answerExplanation}`;
+      document.getElementById("summary-counter").textContent = `Page ${summaryIndex + 1} of ${total}`;
+
+      summaryPagePills.innerHTML = "";
+      STORY_CONFIG.pages.forEach((_, pIdx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "summary-pill" + (pIdx === summaryIndex ? " active" : "");
+        pill.textContent = `Page ${pIdx + 1}`;
+        pill.addEventListener("click", () => renderSummaryPage(pIdx));
+        summaryPagePills.appendChild(pill);
+      });
+    }
+
+    toggleSummaryBtn.addEventListener("click", () => {
+      const isOpen = summaryBrowserPanel.classList.toggle("open");
+      toggleSummaryBtn.textContent = isOpen ? "✕ Hide Story Summary" : "📖 Browse Story Summary";
+      if (isOpen) {
+        renderSummaryPage(summaryIndex);
+      }
+    });
+
+    document.getElementById("summary-prev-btn").addEventListener("click", () => {
+      renderSummaryPage(summaryIndex - 1);
+    });
+
+    document.getElementById("summary-next-btn").addEventListener("click", () => {
+      renderSummaryPage(summaryIndex + 1);
     });
 
     // Step 8: YouTube Unlisted Video Pop-up Modal (Mutes music while open, unmutes when closed)
