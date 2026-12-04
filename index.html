@@ -948,11 +948,11 @@
     <!-- STEP 1: WELCOME SCREEN -->
     <section class="screen active" id="screen-welcome">
       <div class="welcome-box">
-        <h1 class="welcome-title">🎄 Merry Christmas! 🎄</h1>
+        <h1 class="welcome-title">Merry Christmas ky!</h1>
         <p class="welcome-sub">Miguel has given you a Christmas gift.</p>
         <button class="gift-btn" id="open-gift-btn" aria-label="Open Christmas Gift">
           <span class="gift-icon">🎁</span>
-          <span class="gift-hint">Click the gift to see what's inside</span>
+          <span class="gift-hint">usto mo chuychuy na gift? hehe open mo.</span>
         </button>
       </div>
     </section>
@@ -993,7 +993,7 @@
         <div class="score-feedback" id="score-feedback-text"></div>
 
         <div class="question-box">
-          <h3>Did you like the story?</h3>
+          <h3>Do you like the ending?</h3>
           <div class="reply-bubble" id="yes-reply-bubble"></div>
           <div class="yes-no-group">
             <button class="btn btn-yes" id="btn-like-yes">Yes</button>
@@ -1020,7 +1020,7 @@
           For so long, he let his doubts, overthinking, and insecurities hold him back—always second-guessing himself instead of taking a leap. He realized he is done hiding behind his fears, and he doesn't want to live a life full of "what ifs" or regrets.
         </p>
         <p>
-          <strong>Joy... rather, Kyla</strong>, this might not be anything much... But the wimpy kid would like to give you just a short message.
+          <strong>Joy... rather, Kyla</strong>, this might not be anything much... this might be also quite a little bit late... but the wimpy kid would like to give you just a short message.
         </p>
         <div style="text-align: center; margin-top: 28px;">
           <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
@@ -1089,6 +1089,7 @@
       song2Url: "music/song2.mp3",
 
       backgroundSongVolume: 0.4, // 0.0 to 1.0
+      songFadeDurationMs: 1800, // Smooth fade-out & fade-in duration when switching songs
 
       // DELAY BEFORE STEP 7 (in milliseconds — 5000ms = 5 seconds):
       step7TransitionDelayMs: 5000,
@@ -1217,6 +1218,7 @@
     let isMuted = false;
     let videoPopupOpen = false;
     let musicStarted = false;
+    let fadeIntervalId = null;
 
     function getTrackUrl(trackNum) {
       return trackNum === 2 ? STORY_CONFIG.song2Url : STORY_CONFIG.song1Url;
@@ -1232,7 +1234,42 @@
       }
     }
 
-    function loadAndPlayTrack(trackNum, forceRestart = false) {
+    function fadeAudioVolume(targetVolume, durationMs, onComplete) {
+      if (fadeIntervalId) {
+        clearInterval(fadeIntervalId);
+        fadeIntervalId = null;
+      }
+
+      const startVolume = bgAudio.volume;
+      const diff = targetVolume - startVolume;
+      if (durationMs <= 0 || Math.abs(diff) < 0.005) {
+        bgAudio.volume = Math.max(0, Math.min(1, targetVolume));
+        if (onComplete) onComplete();
+        return;
+      }
+
+      const stepMs = 40;
+      const totalSteps = Math.max(1, Math.round(durationMs / stepMs));
+      let step = 0;
+
+      fadeIntervalId = setInterval(() => {
+        step++;
+        const progress = Math.min(1, step / totalSteps);
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        bgAudio.volume = Math.max(0, Math.min(1, startVolume + diff * eased));
+
+        if (step >= totalSteps) {
+          clearInterval(fadeIntervalId);
+          fadeIntervalId = null;
+          bgAudio.volume = Math.max(0, Math.min(1, targetVolume));
+          if (onComplete) onComplete();
+        }
+      }, stepMs);
+    }
+
+    function loadAndPlayTrack(trackNum, forceRestart = false, startVolume = STORY_CONFIG.backgroundSongVolume) {
       const prevTrack = activeTrackIndex;
       activeTrackIndex = trackNum;
       const trackUrl = getTrackUrl(trackNum);
@@ -1247,7 +1284,7 @@
       }
 
       bgAudio.loop = true;
-      bgAudio.volume = STORY_CONFIG.backgroundSongVolume;
+      bgAudio.volume = Math.max(0, Math.min(1, startVolume));
       bgAudio.muted = isMuted;
 
       const playPromise = bgAudio.play();
@@ -1267,7 +1304,7 @@
       bgAudio.muted = isMuted;
 
       if (!fromVideoModal && !isMuted && !musicStarted) {
-        loadAndPlayTrack(activeTrackIndex, true);
+        loadAndPlayTrack(activeTrackIndex, true, STORY_CONFIG.backgroundSongVolume);
       } else {
         applyMuteVisualState();
       }
@@ -1275,7 +1312,19 @@
 
     function switchToSecondSong() {
       if (activeTrackIndex === 2) return;
-      loadAndPlayTrack(2, true);
+      const fadeDuration = STORY_CONFIG.songFadeDurationMs || 1800;
+
+      if (!musicStarted || bgAudio.paused) {
+        loadAndPlayTrack(2, true, 0);
+        fadeAudioVolume(STORY_CONFIG.backgroundSongVolume, fadeDuration);
+        return;
+      }
+
+      // Smoothly fade out Song 1, swap source to Song 2 at 0 volume, then fade in Song 2
+      fadeAudioVolume(0, fadeDuration, () => {
+        loadAndPlayTrack(2, true, 0);
+        fadeAudioVolume(STORY_CONFIG.backgroundSongVolume, fadeDuration);
+      });
     }
 
     // Attempt default start of music/song1.mp3 on page load
@@ -1313,6 +1362,7 @@
        ========================================================================= */
     let currentPageIndex = 0;
     let visitedPages = new Set([0]);
+    let completedPages = new Set(); // Pages where Q&A + background image stack already happened once
     let score = 0;
     let yesClickCount = 0;
     let stackedPhotoCount = 0;
@@ -1397,7 +1447,28 @@
     const questionView = document.getElementById("modal-question-view");
     const revealView = document.getElementById("modal-reveal-view");
 
+    function advanceFromStoryPage() {
+      const finishedPageNumber = currentPageIndex + 1;
+      if (finishedPageNumber === STORY_CONFIG.switchAfterPageNumber) {
+        switchToSecondSong();
+      }
+
+      currentPageIndex++;
+
+      if (currentPageIndex < STORY_CONFIG.pages.length) {
+        loadStoryPage(currentPageIndex);
+      } else {
+        showScoreScreen();
+      }
+    }
+
     document.getElementById("done-reading-btn").addEventListener("click", () => {
+      // Do not repeat Q&A or background image stacking if this page was already completed once
+      if (completedPages.has(currentPageIndex)) {
+        advanceFromStoryPage();
+        return;
+      }
+
       const page = STORY_CONFIG.pages[currentPageIndex];
       questionView.style.display = "block";
       revealView.style.display = "none";
@@ -1419,6 +1490,9 @@
 
     // Step 3: Handle answer -> Reveal image + explanation + Stack image in background
     function handleAnswerSelection(selectedIndex) {
+      if (completedPages.has(currentPageIndex)) return;
+      completedPages.add(currentPageIndex);
+
       const page = STORY_CONFIG.pages[currentPageIndex];
       const isCorrect = selectedIndex === page.correctIndex;
       if (isCorrect) score++;
@@ -1489,20 +1563,8 @@
 
     // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
-      const finishedPageNumber = currentPageIndex + 1;
       triviaModal.classList.remove("open");
-
-      if (finishedPageNumber === STORY_CONFIG.switchAfterPageNumber) {
-        switchToSecondSong();
-      }
-
-      currentPageIndex++;
-
-      if (currentPageIndex < STORY_CONFIG.pages.length) {
-        loadStoryPage(currentPageIndex);
-      } else {
-        showScoreScreen();
-      }
+      advanceFromStoryPage();
     });
 
     // Step 5: Tally score and personalized feedback
