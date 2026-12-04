@@ -18,17 +18,20 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="🎄 A Christmas Gift from Miguel" />
   <meta property="og:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
-  <meta property="og:url" content="https://YOUR-USERNAME.github.io/christmas-gift/" />
+  <meta property="og:url" content="https://clay-sdf.github.io/a-christmas-gift/" />
+  <!-- Replace YOUR_FB_APP_ID with your Facebook App ID if you have one -->
+  <meta property="fb:app_id" content="YOUR_FB_APP_ID" />
   <!-- Messenger preview banner dimensions (921x482px) -->
-  <meta property="og:image" content="https://YOUR-USERNAME.github.io/christmas-gift/images/og-banner.jpg" />
+  <meta property="og:image" content="https://clay-sdf.github.io/a-christmas-gift/images/og-banner.jpg" />
   <meta property="og:image:width" content="921" />
   <meta property="og:image:height" content="482" />
+  <meta property="og:image:type" content="image/jpeg" />
 
   <!-- Twitter / Fallback Link Preview Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="🎄 A Christmas Gift from Miguel" />
   <meta name="twitter:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
-  <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/christmas-gift/images/og-banner.jpg" />
+  <meta name="twitter:image" content="https://clay-sdf.github.io/a-christmas-gift/images/og-banner.jpg" />
 
   <!-- Handwritten & Clean Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,7 +275,6 @@
         transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
       }
     }
-
 
     /* =========================================================
        MINIMIZE NOTEBOOK TO VIEW BACKGROUND PICS
@@ -1219,7 +1221,7 @@
       <p class="story-caption" id="story-page-text"></p>
 
       <div class="actions-row">
-        <button class="btn btn-primary" id="done-reading-btn">Done Reading &rarr;</button>
+        <button class="btn btn-primary" id="done-reading-btn">Done Reading →</button>
       </div>
     </section>
 
@@ -1294,9 +1296,9 @@
           </div>
 
           <div class="summary-arrow-controls">
-            <button type="button" class="summary-step-btn" id="summary-prev-btn">&larr; Prev Page</button>
+            <button type="button" class="summary-step-btn" id="summary-prev-btn">← Prev Page</button>
             <span id="summary-counter" style="font-size:0.9rem; font-weight:600; color:#7c3f29;">Page 1 of 3</span>
-            <button type="button" class="summary-step-btn" id="summary-next-btn">Next Page &rarr;</button>
+            <button type="button" class="summary-step-btn" id="summary-next-btn">Next Page →</button>
           </div>
         </div>
       </div>
@@ -1321,7 +1323,7 @@
         </div>
         <div class="reveal-explanation" id="reveal-answer-text"></div>
         <div class="actions-row">
-          <button class="btn btn-primary" id="next-page-btn">Continue &rarr;</button>
+          <button class="btn btn-primary" id="next-page-btn">Continue →</button>
         </div>
       </div>
     </div>
@@ -1332,7 +1334,7 @@
     <div class="video-modal-card">
       <div class="video-header">
         <span>A Message For You</span>
-        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">&times;</button>
+        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">×</button>
       </div>
       <div class="video-aspect">
         <iframe
@@ -1369,7 +1371,7 @@
       step7TransitionDelayMs: 5000,
 
       // FINAL MESSAGE UNLISTED YOUTUBE VIDEO ID (Step 8):
-      youtubeVideoId: "dQw4w9WgXcQ",
+      youtubeVideoId: "3uSGL6PtR9E",
 
       // STORY PAGES:
       pages: [
@@ -1567,7 +1569,6 @@
           musicStarted = true;
           applyMuteVisualState();
         }).catch(() => {
-          // Browser blocked autoplay before user interaction; will unlock on first click/tap
           applyMuteVisualState();
         });
       }
@@ -1594,19 +1595,16 @@
         return;
       }
 
-      // Smoothly fade out Song 1, swap source to Song 2 at 0 volume, then fade in Song 2
       fadeAudioVolume(0, fadeDuration, () => {
         loadAndPlayTrack(2, true, 0);
         fadeAudioVolume(STORY_CONFIG.backgroundSongVolume, fadeDuration);
       });
     }
 
-    // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
     });
 
-    // Unlock music/song1.mp3 on first interaction if browser delayed autoplay
     function unlockDefaultSongOnFirstInteraction(e) {
       if (e.target.closest("#music-toggle-btn")) return;
       if (!musicStarted) {
@@ -1620,7 +1618,6 @@
     document.addEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
     document.addEventListener("keydown", unlockDefaultSongOnFirstInteraction);
 
-    // Toggle mute/unmute via bottom-right pill
     musicToggleBtn.addEventListener("click", () => {
       if (videoPopupOpen) return;
       if (!musicStarted) {
@@ -1636,7 +1633,7 @@
        ========================================================================= */
     let currentPageIndex = 0;
     let visitedPages = new Set([0]);
-    let completedPages = new Set(); // Pages where Q&A + background image stack already happened once
+    let completedPages = new Set();
     let score = 0;
     let yesClickCount = 0;
     let stackedPhotoCount = 0;
@@ -1693,7 +1690,6 @@
       triggerNotebookWobble();
     }
 
-    // Step 1 -> Step 2
     document.getElementById("open-gift-btn").addEventListener("click", (e) => {
       if (!musicStarted) {
         loadAndPlayTrack(1, true);
@@ -1716,7 +1712,6 @@
       triggerNotebookWobble();
     }
 
-    // Step 2: Done reading -> Open Trivia Pop-up
     const triviaModal = document.getElementById("trivia-modal");
     const questionView = document.getElementById("modal-question-view");
     const revealView = document.getElementById("modal-reveal-view");
@@ -1737,7 +1732,6 @@
     }
 
     document.getElementById("done-reading-btn").addEventListener("click", () => {
-      // Do not repeat Q&A or background image stacking if this page was already completed once
       if (completedPages.has(currentPageIndex)) {
         advanceFromStoryPage();
         return;
@@ -1762,7 +1756,6 @@
       triviaModal.classList.add("open");
     });
 
-    // Step 3: Handle answer -> Reveal image + explanation + Stack image in background
     function handleAnswerSelection(selectedIndex) {
       if (completedPages.has(currentPageIndex)) return;
       completedPages.add(currentPageIndex);
@@ -1836,13 +1829,11 @@
       updateMinimizeButtonVisibility();
     }
 
-    // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
       triviaModal.classList.remove("open");
       advanceFromStoryPage();
     });
 
-    // Step 5: Tally score and personalized feedback
     function showScoreScreen() {
       const total = STORY_CONFIG.pages.length;
       document.getElementById("final-score-text").textContent = `${score}/${total}`;
@@ -1859,7 +1850,6 @@
       showScreen("score");
     }
 
-    // Step 6: Playful Yes / No Button Logic with 5-second delay before Step 7
     const replyBubble = document.getElementById("yes-reply-bubble");
     const btnYes = document.getElementById("btn-like-yes");
     const btnNo = document.getElementById("btn-like-no");
@@ -1916,7 +1906,6 @@
       }
     });
 
-
     /* =========================================================================
        MINIMIZE / RESTORE NOTEBOOK TO VIEW BACKGROUND PICS
        ========================================================================= */
@@ -1927,7 +1916,6 @@
     let isNotebookMinimized = false;
 
     function updateMinimizeButtonVisibility() {
-      // Show minimize button once at least 1 background photo is stacked (or anytime after Step 1)
       if (stackedPhotoCount > 0) {
         toggleMinimizeBtn.classList.add("visible");
       }
@@ -2033,3 +2021,4 @@
   </script>
 </body>
 </html>
+```[cite: 16]
