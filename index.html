@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Gift from Miguel</title>
+  <!-- Handwritten & Clean Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #fdfbf7;
+      --paper-line: #d4e4f7;
+      --margin-red: #f2a6a6;
+      --ink-black: #1e2022;
+      --ink-muted: #525860;
+      --accent-red: #c93b3b;
+      --accent-green: #2d6a4f;
+      --accent-gold: #e6a817;
+      --shadow-sketch: 4px 4px 0px #1e2022;
+      --border-sketch: 2.5px solid #1e2022;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      background-color: #241714;
+      color: var(--ink-black);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    /* =========================================================
+       NOSTALGIC CHRISTMAS BACKGROUND (Warm Lights + Snow + Bokeh)
+       ========================================================= */
+    #christmas-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 214, 153, 0.22) 0%, rgba(42, 24, 20, 0.92) 75%),
+        linear-gradient(160deg, #2d1b18 0%, #1c2822 50%, #2a1815 100%);
+    }
+
+    .bokeh-light {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.45;
+      animation: twinkleFloat 6s infinite ease-in-out alternate;
+    }
+
+    @keyframes twinkleFloat {
+      0% { transform: translateY(0px) scale(0.95); opacity: 0.32; }
+      100% { transform: translateY(-16px) scale(1.1); opacity: 0.65; }
+    }
+
+    /* Top String of Nostalgic Christmas Lights */
+    .fairy-lights-wire {
+      position: fixed;
+      top: -6px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      border-top: 3px solid #1a1a1a;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 2px;
+      position: relative;
+      animation: bulbGlow 2.4s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 8px;
+      height: 5px;
+      background: #2b2b2b;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 4px 16px #ff595e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffca3a; box-shadow: 0 4px 16px #ffca3a; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #8ac926; box-shadow: 0 4px 16px #8ac926; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #ff9f1c; box-shadow: 0 4px 16px #ff9f1c; animation-delay: 1.8s; }
+
+    @keyframes bulbGlow {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Gentle Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 250, 240, 0.72);
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-20px) translateX(0px) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); }
+    }
+
+    /* =========================================================
+       BACKGROUND STACKED IMAGES LAYER
+       ========================================================= */
+    #background-stack {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stacked-photo {
+      position: absolute;
+      width: clamp(160px, 24vw, 275px);
+      background: #fffdf9;
+      padding: 10px 10px 28px 10px;
+      border: 2px solid #2b211e;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border-radius: 3px;
+      transition: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+    }
+
+    .stacked-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #ddd;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .stacked-photo .caption-tag {
+      font-family: 'Indie Flower', cursive;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 6px;
+      color: #4a3b35;
+    }
+
+    /* =========================================================
+       FLOATING MUSIC PLAYER PILL (BOTTOM RIGHT)
+       ========================================================= */
+    .music-pill {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 90;
+      background: rgba(253, 251, 247, 0.95);
+      border: 2px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      border-radius: 50px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem;
+      color: var(--ink-black);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .music-pill:hover {
+      transform: scale(1.06) rotate(-1deg);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--accent-red);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-pill.playing .music-bars span {
+      animation: equalizer 0.8s infinite ease-in-out alternate;
+    }
+
+    .music-pill.playing .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-pill.playing .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes equalizer {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* =========================================================
+       PLAYFUL INTERACTION SPARKLES / CONFETTI BURST
+       ========================================================= */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.25rem;
+      animation: burstFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* =========================================================
+       NOTEBOOK PAPER CONTAINER
+       ========================================================= */
+    .notebook-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, transparent 48px, var(--margin-red) 48px, var(--margin-red) 50px, transparent 50px),
+        repeating-linear-gradient(var(--paper-bg) 0px, var(--paper-bg) 31px, var(--paper-line) 32px);
+      border: var(--border-sketch);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 8px 8px 0px rgba(30, 32, 34, 0.9);
+      border-radius: 8px;
+      padding: 36px 28px 36px 68px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background 0.8s ease, box-shadow 0.8s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .notebook-wrapper.page-flip {
+      animation: notebookFlip 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes notebookFlip {
+      0% { transform: scale(0.97) rotate(-1.2deg); }
+      50% { transform: scale(1.015) rotate(0.8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Warm, heartfelt theme shift for Step 7 & 8 */
+    .notebook-wrapper.heartfelt-mode {
+      background-image: none;
+      background: linear-gradient(145deg, #fffdf9 0%, #fff2e6 100%);
+      border-color: #9e5a40;
+      box-shadow: 0 22px 55px rgba(255, 200, 140, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
+      padding: 40px 34px;
+    }
+
+    @media (max-width: 600px) {
+      .notebook-wrapper {
+        padding: 28px 18px 28px 38px;
+        background-image:
+          linear-gradient(90deg, transparent 26px, var(--margin-red) 26px, var(--margin-red) 28px, transparent 28px),
+          repeating-linear-gradient(var(--paper-bg) 0px, var(--paper-bg) 31px, var(--paper-line) 32px);
+      }
+      .notebook-wrapper.heartfelt-mode {
+        padding: 28px 20px;
+      }
+    }
+
+    /* =========================================================
+       SCREENS & PLAYFUL TRANSITIONS
+       ========================================================= */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: springPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes springPopIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1, h2, h3 {
+      font-family: 'Indie Flower', cursive;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+       STEP 1: WELCOME GIFT BOX
+       ========================================================= */
+    .welcome-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.9rem, 4.2vw, 2.65rem);
+      margin-bottom: 10px;
+      color: var(--accent-red);
+      text-shadow: 1px 1px 0px #1e2022;
+    }
+
+    .welcome-sub {
+      font-size: 1.35rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 12px;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.12) rotate(-3deg);
+    }
+
+    .gift-btn:active {
+      transform: scale(0.92) rotate(4deg);
+    }
+
+    .gift-icon {
+      font-size: 5.8rem;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22));
+      animation: giftBounceWiggle 2.2s infinite ease-in-out;
+    }
+
+    @keyframes giftBounceWiggle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      15% { transform: translateY(-8px) rotate(-7deg); }
+      30% { transform: translateY(0) rotate(7deg); }
+      45% { transform: translateY(-5px) rotate(-5deg); }
+      60% { transform: translateY(0) rotate(4deg); }
+    }
+
+    .gift-hint {
+      margin-top: 14px;
+      font-size: 1.2rem;
+      background: #fff3cd;
+      border: 2px dashed var(--ink-black);
+      padding: 7px 18px;
+      border-radius: 24px;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      animation: pulseHint 1.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      from { transform: scale(0.98); }
+      to { transform: scale(1.04); }
+    }
+
+    /* =========================================================
+       STEP 2: STORY PAGE VIEW
+       ========================================================= */
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink-black);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .story-book-title {
+      font-size: 1.45rem;
+      font-weight: bold;
+    }
+
+    .page-badge {
+      background: var(--accent-green);
+      color: #fff;
+      border: 2px solid var(--ink-black);
+      padding: 2px 12px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+    }
+
+    .story-image-frame {
+      width: 100%;
+      background: #fff;
+      border: var(--border-sketch);
+      box-shadow: var(--shadow-sketch);
+      padding: 8px;
+      margin-bottom: 18px;
+      border-radius: 4px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .story-image-frame:hover {
+      transform: rotate(-0.6deg) scale(1.01);
+    }
+
+    .story-image-frame img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      background: #f8f8f8;
+    }
+
+    .story-caption {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 12px 16px;
+      border-radius: 6px;
+      border: 1px dashed rgba(30, 32, 34, 0.25);
+    }
+
+    /* =========================================================
+       PLAYFUL SKETCH BUTTONS
+       ========================================================= */
+    .btn {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      padding: 10px 24px;
+      border: var(--border-sketch);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink-black);
+      box-shadow: var(--shadow-sketch);
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #f4f1ea;
+      transform: translate(-2px, -3px) rotate(-1deg);
+      box-shadow: 6px 6px 0px var(--ink-black);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px) scale(0.96);
+      box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: #ffeb99;
+    }
+
+    .btn-primary:hover {
+      background: #ffe066;
+    }
+
+    .btn-yes {
+      background: #d8f3dc;
+      min-width: 96px;
+    }
+
+    .btn-no {
+      background: #ffd6d6;
+      min-width: 96px;
+    }
+
+    .btn-heartfelt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, #9e5a40 0%, #7c3f29 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(140, 90, 69, 0.35);
+      padding: 14px 30px;
+      border-radius: 50px;
+    }
+
+    .btn-heartfelt:hover {
+      background: linear-gradient(135deg, #b0674b 0%, #8c4830 100%);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(140, 90, 69, 0.45);
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       STEP 2 & 3: TRIVIA & REVEAL POP-UP MODAL
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeBackdrop 0.25s ease forwards;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: var(--paper-bg);
+      border: var(--border-sketch);
+      box-shadow: 8px 8px 0px var(--ink-black);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      animation: modalBounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes modalBounceIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(20px) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed var(--ink-black);
+      padding-bottom: 8px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      justify-content: flex-start;
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 12px 16px;
+    }
+
+    .choice-btn:hover {
+      transform: translateX(6px) scale(1.01);
+      background: #fff9db;
+    }
+
+    .reveal-animate {
+      animation: springPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      border: 2px solid var(--ink-black);
+      animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.5) rotate(-8deg); }
+      70% { transform: scale(1.1) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .reveal-badge.correct {
+      background: #b7e4c7;
+    }
+
+    .reveal-badge.wrong {
+      background: #ffccd5;
+    }
+
+    .reveal-img-box {
+      border: var(--border-sketch);
+      padding: 6px;
+      background: #fff;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .reveal-img-box img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .reveal-explanation {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 12px 14px;
+      border-left: 4px solid var(--ink-black);
+    }
+
+    /* =========================================================
+       STEP 5 & 6: SCORE TALLY & PLAYFUL YES/NO LOOP
+       ========================================================= */
+    .score-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      border: 3px solid var(--ink-black);
+      background: #fff3cd;
+      box-shadow: var(--shadow-sketch);
+      margin: 14px 0;
+      animation: scoreSpinIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes scoreSpinIn {
+      0% { transform: scale(0.4) rotate(-25deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .score-number {
+      font-size: 2.4rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .score-feedback {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px dashed var(--ink-black);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0 24px;
+    }
+
+    .question-box {
+      border-top: 2px solid var(--ink-black);
+      padding-top: 20px;
+      margin-top: 10px;
+    }
+
+    .reply-bubble {
+      min-height: 48px;
+      margin: 14px auto;
+      padding: 10px 18px;
+      max-width: 460px;
+      background: #fff;
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--accent-red);
+      display: none;
+    }
+
+    .reply-bubble.visible {
+      display: block;
+      animation: playfulShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes playfulShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    .yes-no-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    /* Loading Overlay before Step 7 */
+    .loading-screen {
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border: 5px solid #f0e6d8;
+      border-top-color: var(--accent-red);
+      border-right-color: var(--accent-green);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       STEP 7 & 8: HEARTFELT MESSAGE & VIDEO MODAL
+       ========================================================= */
+    .heartfelt-content {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2c221e;
+      line-height: 1.75;
+      font-size: 1.08rem;
+    }
+
+    .heartfelt-content p {
+      margin-bottom: 18px;
+    }
+
+    .heartfelt-highlight {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.65rem;
+      color: #7c3f29;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .video-modal-card {
+      background: #141414;
+      border: 2px solid #444;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 760px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      animation: modalBounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .close-video-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .close-video-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: rotate(90deg);
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .video-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NOSTALGIC CHRISTMAS BACKDROP (Warm Bokeh + String Lights + Snow) -->
+  <div id="christmas-backdrop" aria-hidden="true">
+    <div class="bokeh-light" style="width: 220px; height: 220px; background: #ffbe55; top: 8%; left: 10%;"></div>
+    <div class="bokeh-light" style="width: 260px; height: 260px; background: #e05a47; top: 15%; right: 12%; animation-delay: 1.5s;"></div>
+    <div class="bokeh-light" style="width: 240px; height: 240px; background: #52b788; bottom: 10%; left: 14%; animation-delay: 2.8s;"></div>
+    <div class="bokeh-light" style="width: 280px; height: 280px; background: #ffd166; bottom: 8%; right: 10%; animation-delay: 0.9s;"></div>
+  </div>
+
+  <!-- TOP FAIRY LIGHTS WIRE -->
+  <div class="fairy-lights-wire" id="fairy-lights" aria-hidden="true"></div>
+
+  <!-- BACKGROUND STACKED IMAGES CONTAINER -->
+  <div id="background-stack" aria-hidden="true"></div>
+
+  <!-- TWO-TRACK BACKGROUND LOOPING SONG PLAYERS -->
+  <audio id="bg-music-audio" loop preload="auto"></audio>
+  <div id="yt-bg-music-holder" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;"></div>
+
+  <!-- FLOATING MUSIC TOGGLE PILL -->
+  <button class="music-pill" id="music-toggle-btn" title="Mute / Unmute Background Music">
+    <div class="music-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="music-status-label">Music On</span>
+  </button>
+
+  <!-- MAIN NOTEBOOK CONTAINER -->
+  <main class="notebook-wrapper" id="notebook-card">
+
+    <!-- STEP 1: WELCOME SCREEN -->
+    <section class="screen active" id="screen-welcome">
+      <div class="welcome-box">
+        <h1 class="welcome-title">🎄 Merry Christmas! 🎄</h1>
+        <p class="welcome-sub">Miguel has given you a Christmas gift.</p>
+        <button class="gift-btn" id="open-gift-btn" aria-label="Open Christmas Gift">
+          <span class="gift-icon">🎁</span>
+          <span class="gift-hint">Click the gift to see what's inside</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: INTERACTIVE STORY SCREEN -->
+    <section class="screen" id="screen-story">
+      <div class="story-header">
+        <span class="story-book-title" id="story-main-title">Diary of a Wimpy Kid</span>
+        <span class="page-badge" id="page-indicator">Page 1 of 3</span>
+      </div>
+
+      <div class="story-image-frame">
+        <img id="story-page-img" src="" alt="Story Illustration" />
+      </div>
+
+      <p class="story-caption" id="story-page-text"></p>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" id="done-reading-btn">Done Reading &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 & 6: SCORE TALLY & YES/NO LOOP -->
+    <section class="screen" id="screen-score">
+      <div class="score-box">
+        <h2>The End... Or Is It?</h2>
+        <div class="score-circle">
+          <span class="score-number" id="final-score-text">0/0</span>
+          <span>Score</span>
+        </div>
+
+        <div class="score-feedback" id="score-feedback-text"></div>
+
+        <div class="question-box">
+          <h3>Did you like the story?</h3>
+          <div class="reply-bubble" id="yes-reply-bubble"></div>
+          <div class="yes-no-group">
+            <button class="btn btn-yes" id="btn-like-yes">Yes</button>
+            <button class="btn btn-no" id="btn-like-no">No</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6.5: LOADING DELAY SCREEN -->
+    <section class="screen" id="screen-loading">
+      <div class="loading-screen">
+        <div class="spinner"></div>
+        <h2 id="loading-status-text">Locking in your answer...</h2>
+        <p style="font-size: 1.2rem; color: var(--ink-muted); margin-top: 8px;">Please wait a moment...</p>
+      </div>
+    </section>
+
+    <!-- STEP 7 & 8: HEARTFELT MESSAGE & VIDEO BUTTON -->
+    <section class="screen" id="screen-final">
+      <div class="heartfelt-content">
+        <span class="heartfelt-highlight">Actually, the wimpy kid also wants to change this story...</span>
+        <p>
+          For so long, he let his doubts, overthinking, and insecurities hold him back—always second-guessing himself instead of taking a leap. He realized he is done hiding behind his fears, and he doesn't want to live a life full of "what ifs" or regrets.
+        </p>
+        <p>
+          <strong>Joy... rather, Kyla</strong>, this might not be anything much... But the wimpy kid would like to give you just a short message.
+        </p>
+        <div style="text-align: center; margin-top: 28px;">
+          <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STEP 2 & 3 MODAL: QUESTION -> ANSWER & IMAGE REVEAL -->
+  <div class="modal-overlay" id="trivia-modal">
+    <div class="modal-card">
+      <!-- Part A: Question -->
+      <div id="modal-question-view">
+        <h3 class="modal-title" id="trivia-question-text">What do you think happened next?</h3>
+        <div class="choices-list" id="trivia-choices-container"></div>
+      </div>
+
+      <!-- Part B: Reveal Image + Answer -->
+      <div id="modal-reveal-view" class="reveal-animate" style="display: none;">
+        <div class="reveal-badge" id="reveal-status-badge">Correct!</div>
+        <div class="reveal-img-box">
+          <img id="reveal-image" src="" alt="Answer Illustration" />
+        </div>
+        <div class="reveal-explanation" id="reveal-answer-text"></div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="next-page-btn">Continue &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 8 MODAL: UNLISTED YOUTUBE VIDEO POP-UP -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="video-modal-card">
+      <div class="video-header">
+        <span>A Message For You</span>
+        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">&times;</button>
+      </div>
+      <div class="video-aspect">
+        <iframe
+          id="youtube-iframe"
+          src=""
+          title="Special Message Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EASY CONFIGURATION SECTION — EDIT YOUR SONGS, STORY, IMAGES & VIDEO HERE!
+       ========================================================================= */
+    const STORY_CONFIG = {
+      storyTitle: "Diary of a Wimpy Kid: Our Chapter",
+
+      // TWO LOOPING BACKGROUND SONGS:
+      // 1) Default song from start:
+      song1Url: "", // e.g., "music/song1.mp3" (leave empty to use YouTube ID below)
+      song1YoutubeId: "aAkMkVFwAoo",
+
+      // 2) Second song that starts AFTER a specific page is finished:
+      // Example: switchAfterPageNumber = 2 means once Page 2 is finished (moving to Page 3), Song 2 starts!
+      switchAfterPageNumber: 2,
+      song2Url: "", // e.g., "music/song2.mp3" (leave empty to use YouTube ID below)
+      song2YoutubeId: "yXQVi649MwK",
+
+      backgroundSongVolume: 0.35, // 0.0 to 1.0 (for MP3 files)
+
+      // DELAY BEFORE STEP 7 (in milliseconds — 5000ms = 5 seconds):
+      step7TransitionDelayMs: 5000,
+
+      // FINAL MESSAGE UNLISTED YOUTUBE VIDEO ID (Step 8):
+      youtubeVideoId: "dQw4w9WgXcQ",
+
+      // STORY PAGES:
+      pages: [
+        {
+          pageImage: "images/page1.jpg",
+          pageText: "Page 1: Once upon a time, there was a wimpy kid who always kept his thoughts scribbled inside a notebook...",
+          question: "What do you think happened next?",
+          choices: [
+            "He finally mustered the courage to say hello",
+            "He tripped over his own shoelaces and hid behind a locker",
+            "He wrote a secret note and forgot to give it"
+          ],
+          correctIndex: 1,
+          revealImage: "images/reveal1.jpg",
+          revealCaption: "Page 1 Memory",
+          answerExplanation: "Classic wimpy kid move! He completely panicked, tripped over his shoelaces, and pretended to tie them for five straight minutes."
+        },
+        {
+          pageImage: "images/page2.jpg",
+          pageText: "Page 2: Days turned into months, and every time she smiled, his brain forgot how to form normal sentences...",
+          question: "Trivia: What was his biggest weakness whenever she was around?",
+          choices: [
+            "Suddenly forgetting how to speak properly",
+            "Checking his phone every 3 seconds",
+            "Laughing way too loudly at unfunny jokes"
+          ],
+          correctIndex: 0,
+          revealImage: "images/reveal2.jpg",
+          revealCaption: "Page 2 Memory",
+          answerExplanation: "He forgot how to speak properly! Even a simple 'Hi' felt like rehearsing for a final exam."
+        },
+        {
+          pageImage: "images/page3.jpg",
+          pageText: "Page 3: In the end, because he was too afraid of getting hurt, the wimpy kid walked away without ever telling her how he truly felt...",
+          question: "How did this version of the wimpy kid's story end?",
+          choices: [
+            "With a grand romantic gesture",
+            "With silence and a quiet goodbye",
+            "With a comedy routine"
+          ],
+          correctIndex: 1,
+          revealImage: "images/reveal3.jpg",
+          revealCaption: "Page 3 Memory",
+          answerExplanation: "It ended with silence and a quiet goodbye—a sad ending written out of fear."
+        }
+      ],
+
+      scoreFeedback: {
+        perfect: "100%! You know the wimpy kid better than he knows himself. Every single detail, spot on!",
+        high: "Impressive! You paid super close attention to the story—almost a perfect score!",
+        low: "Not bad at all! Even if some parts were tricky, thanks for reading the wimpy kid's story till the end."
+      }
+    };
+
+    /* =========================================================================
+       NOSTALGIC CHRISTMAS DECORATIONS (Fairy Lights & Snowflakes)
+       ========================================================================= */
+    (function initChristmasAtmosphere() {
+      const wire = document.getElementById("fairy-lights");
+      const bulbCount = Math.floor(window.innerWidth / 48);
+      for (let i = 0; i < Math.max(bulbCount, 12); i++) {
+        const bulb = document.createElement("div");
+        bulb.className = "bulb";
+        wire.appendChild(bulb);
+      }
+
+      const snowSymbols = ["❄", "❅", "✦", "•"];
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = snowSymbols[i % snowSymbols.length];
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${Math.random() * 12 + 10}px`;
+        flake.style.animationDuration = `${Math.random() * 9 + 8}s`;
+        flake.style.animationDelay = `${Math.random() * -12}s`;
+        document.body.appendChild(flake);
+      }
+    })();
+
+    /* =========================================================================
+       PLAYFUL INTERACTION PARTICLE BURST
+       ========================================================================= */
+    function spawnClickBurst(x, y, emojis = ["✨", "🎄", "❄️", "⭐", "🎁"]) {
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("span");
+        p.className = "burst-particle";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4);
+        const dist = 45 + Math.random() * 55;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty("--rot", `${(Math.random() - 0.5) * 180}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 850);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const targetBtn = e.target.closest("button");
+      if (targetBtn && targetBtn.id !== "music-toggle-btn") {
+        const rect = targetBtn.getBoundingClientRect();
+        const cx = e.clientX || (rect.left + rect.width / 2);
+        const cy = e.clientY || (rect.top + rect.height / 2);
+        spawnClickBurst(cx, cy);
+      }
+    });
+
+    /* =========================================================================
+       TWO-SONG LOOPING MUSIC & VIDEO MUTE/UNMUTE CONTROLLER
+       ========================================================================= */
+    const bgAudio = document.getElementById("bg-music-audio");
+    const ytMusicHolder = document.getElementById("yt-bg-music-holder");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const musicLabel = document.getElementById("music-status-label");
+
+    let activeTrackIndex = 1; // 1 = Song 1 (default), 2 = Song 2 (after page switch)
+    let isMuted = false; // Controlled by user toggle OR video pop-up state
+    let videoPopupOpen = false;
+    let musicStarted = false;
+
+    function getTrackConfig(trackNum) {
+      if (trackNum === 2) {
+        return {
+          url: STORY_CONFIG.song2Url,
+          ytId: STORY_CONFIG.song2YoutubeId
+        };
+      }
+      return {
+        url: STORY_CONFIG.song1Url,
+        ytId: STORY_CONFIG.song1YoutubeId
+      };
+    }
+
+    function applyMuteVisualState() {
+      if (musicStarted && !isMuted) {
+        musicToggleBtn.classList.add("playing");
+        musicLabel.textContent = `Song ${activeTrackIndex} On`;
+      } else {
+        musicToggleBtn.classList.remove("playing");
+        musicLabel.textContent = videoPopupOpen ? "Muted for Video" : "Music Muted";
+      }
+    }
+
+    function loadAndPlayTrack(trackNum, forceRestart = false) {
+      const prevTrack = activeTrackIndex;
+      activeTrackIndex = trackNum;
+      const track = getTrackConfig(trackNum);
+
+      // If switching tracks while already started, stop previous source first
+      if (forceRestart || prevTrack !== trackNum) {
+        bgAudio.pause();
+        ytMusicHolder.innerHTML = "";
+      }
+
+      if (track.url) {
+        if (bgAudio.src !== new URL(track.url, window.location.href).href || forceRestart) {
+          bgAudio.src = track.url;
+        }
+        bgAudio.volume = STORY_CONFIG.backgroundSongVolume;
+        bgAudio.muted = isMuted;
+        bgAudio.play().then(() => {
+          musicStarted = true;
+          applyMuteVisualState();
+        }).catch(() => {
+          applyMuteVisualState();
+        });
+      } else if (track.ytId) {
+        // Note: For YouTube iframe audio, unmuting reliably works when not muted or via iframe src
+        const muteParam = isMuted ? 1 : 0;
+        ytMusicHolder.innerHTML = `<iframe width="1" height="1" src="https://www.youtube.com/embed/${track.ytId}?autoplay=1&loop=1&playlist=${track.ytId}&controls=0&mute=${muteParam}" allow="autoplay"></iframe>`;
+        musicStarted = true;
+        applyMuteVisualState();
+      }
+    }
+
+    function setMusicMuted(muteState, fromVideoModal = false) {
+      isMuted = muteState;
+
+      // Sync MP3 audio element
+      bgAudio.muted = isMuted;
+
+      // If using YouTube background track, reload iframe with updated mute flag when started
+      const track = getTrackConfig(activeTrackIndex);
+      if (!track.url && track.ytId && musicStarted) {
+        const muteParam = isMuted ? 1 : 0;
+        ytMusicHolder.innerHTML = `<iframe width="1" height="1" src="https://www.youtube.com/embed/${track.ytId}?autoplay=1&loop=1&playlist=${track.ytId}&controls=0&mute=${muteParam}" allow="autoplay"></iframe>`;
+      }
+
+      if (!fromVideoModal && !isMuted && !musicStarted) {
+        loadAndPlayTrack(activeTrackIndex, true);
+      } else {
+        applyMuteVisualState();
+      }
+    }
+
+    function switchToSecondSong() {
+      if (activeTrackIndex === 2) return;
+      loadAndPlayTrack(2, true);
+    }
+
+    // Attempt default start of Song 1 on load
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAndPlayTrack(1, false);
+    });
+
+    // Unlock Song 1 on first interaction if browser delayed autoplay
+    function unlockDefaultSongOnFirstInteraction(e) {
+      if (e.target.closest("#music-toggle-btn")) return;
+      if (!musicStarted) {
+        loadAndPlayTrack(activeTrackIndex, false);
+      }
+      if (musicStarted) {
+        document.removeEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
+        document.removeEventListener("keydown", unlockDefaultSongOnFirstInteraction);
+      }
+    }
+    document.addEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
+    document.addEventListener("keydown", unlockDefaultSongOnFirstInteraction);
+
+    // Toggle mute/unmute via bottom-right button
+    musicToggleBtn.addEventListener("click", () => {
+      if (videoPopupOpen) return; // Video modal keeps music muted while open
+      if (!musicStarted) {
+        isMuted = false;
+        loadAndPlayTrack(activeTrackIndex, true);
+      } else {
+        setMusicMuted(!isMuted, false);
+      }
+    });
+
+    /* =========================================================================
+       APPLICATION FLOW LOGIC
+       ========================================================================= */
+    let currentPageIndex = 0;
+    let score = 0;
+    let yesClickCount = 0;
+    let stackedPhotoCount = 0;
+
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      story: document.getElementById("screen-story"),
+      score: document.getElementById("screen-score"),
+      loading: document.getElementById("screen-loading"),
+      final: document.getElementById("screen-final")
+    };
+
+    const notebookCard = document.getElementById("notebook-card");
+    const backgroundStack = document.getElementById("background-stack");
+
+    function triggerNotebookWobble() {
+      notebookCard.classList.remove("page-flip");
+      void notebookCard.offsetWidth;
+      notebookCard.classList.add("page-flip");
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      triggerNotebookWobble();
+    }
+
+    // Step 1 -> Step 2
+    document.getElementById("open-gift-btn").addEventListener("click", (e) => {
+      if (!musicStarted) {
+        loadAndPlayTrack(1, true);
+      }
+      spawnClickBurst(e.clientX, e.clientY, ["🎁", "🎄", "✨", "❤️", "❄️"]);
+      document.getElementById("story-main-title").textContent = STORY_CONFIG.storyTitle;
+      loadStoryPage(0);
+      showScreen("story");
+    });
+
+    function loadStoryPage(index) {
+      const page = STORY_CONFIG.pages[index];
+      document.getElementById("page-indicator").textContent =
+        `Page ${index + 1} of ${STORY_CONFIG.pages.length}`;
+      document.getElementById("story-page-img").src = page.pageImage;
+      document.getElementById("story-page-text").textContent = page.pageText;
+      triggerNotebookWobble();
+    }
+
+    // Step 2: Done reading -> Open Trivia Pop-up
+    const triviaModal = document.getElementById("trivia-modal");
+    const questionView = document.getElementById("modal-question-view");
+    const revealView = document.getElementById("modal-reveal-view");
+
+    document.getElementById("done-reading-btn").addEventListener("click", () => {
+      const page = STORY_CONFIG.pages[currentPageIndex];
+      questionView.style.display = "block";
+      revealView.style.display = "none";
+
+      document.getElementById("trivia-question-text").textContent = page.question;
+      const choicesContainer = document.getElementById("trivia-choices-container");
+      choicesContainer.innerHTML = "";
+
+      page.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "btn choice-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${choiceText}`;
+        btn.addEventListener("click", () => handleAnswerSelection(idx));
+        choicesContainer.appendChild(btn);
+      });
+
+      triviaModal.classList.add("open");
+    });
+
+    // Step 3: Handle answer -> Reveal image + explanation + Stack image in background
+    function handleAnswerSelection(selectedIndex) {
+      const page = STORY_CONFIG.pages[currentPageIndex];
+      const isCorrect = selectedIndex === page.correctIndex;
+      if (isCorrect) score++;
+
+      const badge = document.getElementById("reveal-status-badge");
+      badge.textContent = isCorrect ? "✓ Spot on!" : "✗ Not quite!";
+      badge.className = "reveal-badge " + (isCorrect ? "correct" : "wrong");
+
+      document.getElementById("reveal-image").src = page.revealImage;
+      document.getElementById("reveal-answer-text").textContent = page.answerExplanation;
+
+      const nextBtn = document.getElementById("next-page-btn");
+      if (currentPageIndex === STORY_CONFIG.pages.length - 1) {
+        nextBtn.textContent = "Finish Story & See Score →";
+      } else {
+        nextBtn.textContent = "Next Page →";
+      }
+
+      questionView.style.display = "none";
+      revealView.style.display = "block";
+
+      addImageToBackgroundStack(page.revealImage, page.revealCaption || `Page ${currentPageIndex + 1}`);
+    }
+
+    function addImageToBackgroundStack(imgSrc, caption) {
+      const card = document.createElement("div");
+      card.className = "stacked-photo";
+
+      const cornerSpots = [
+        { top: "7%", left: "4%", rot: -11 },
+        { top: "9%", right: "5%", rot: 9 },
+        { bottom: "8%", left: "5%", rot: 8 },
+        { bottom: "9%", right: "4%", rot: -10 },
+        { top: "38%", left: "2%", rot: -6 },
+        { top: "40%", right: "2%", rot: 7 }
+      ];
+
+      const spot = cornerSpots[stackedPhotoCount % cornerSpots.length];
+      const offsetJitter = Math.floor(stackedPhotoCount / cornerSpots.length) * 14;
+
+      if (spot.top) card.style.top = `calc(${spot.top} + ${offsetJitter}px)`;
+      if (spot.bottom) card.style.bottom = `calc(${spot.bottom} + ${offsetJitter}px)`;
+      if (spot.left) card.style.left = `calc(${spot.left} + ${offsetJitter}px)`;
+      if (spot.right) card.style.right = `calc(${spot.right} + ${offsetJitter}px)`;
+
+      card.style.zIndex = stackedPhotoCount + 1;
+      card.style.transform = `scale(0.5) rotate(${spot.rot * 2}deg)`;
+
+      const img = document.createElement("img");
+      img.src = imgSrc;
+      img.alt = caption;
+
+      const tag = document.createElement("div");
+      tag.className = "caption-tag";
+      tag.textContent = caption;
+
+      card.appendChild(img);
+      card.appendChild(tag);
+      backgroundStack.appendChild(card);
+
+      requestAnimationFrame(() => {
+        card.style.opacity = "0.94";
+        card.style.transform = `scale(1) rotate(${spot.rot}deg)`;
+      });
+
+      stackedPhotoCount++;
+    }
+
+    // Step 4: Next page OR Score Tally (Triggers Song 2 after configured page is finished!)
+    document.getElementById("next-page-btn").addEventListener("click", () => {
+      const finishedPageNumber = currentPageIndex + 1;
+      triviaModal.classList.remove("open");
+
+      if (finishedPageNumber === STORY_CONFIG.switchAfterPageNumber) {
+        switchToSecondSong();
+      }
+
+      currentPageIndex++;
+
+      if (currentPageIndex < STORY_CONFIG.pages.length) {
+        loadStoryPage(currentPageIndex);
+      } else {
+        showScoreScreen();
+      }
+    });
+
+    // Step 5: Tally score and personalized feedback
+    function showScoreScreen() {
+      const total = STORY_CONFIG.pages.length;
+      document.getElementById("final-score-text").textContent = `${score}/${total}`;
+
+      const ratio = score / total;
+      let feedback = STORY_CONFIG.scoreFeedback.low;
+      if (ratio === 1) {
+        feedback = STORY_CONFIG.scoreFeedback.perfect;
+      } else if (ratio >= 0.6) {
+        feedback = STORY_CONFIG.scoreFeedback.high;
+      }
+
+      document.getElementById("score-feedback-text").textContent = feedback;
+      showScreen("score");
+    }
+
+    // Step 6: Playful Yes / No Button Logic with 5-second delay before Step 7
+    const replyBubble = document.getElementById("yes-reply-bubble");
+    const btnYes = document.getElementById("btn-like-yes");
+    const btnNo = document.getElementById("btn-like-no");
+
+    function triggerBubbleMessage(text) {
+      replyBubble.textContent = text;
+      replyBubble.classList.remove("visible");
+      void replyBubble.offsetWidth;
+      replyBubble.classList.add("visible");
+    }
+
+    function proceedWithFiveSecondDelay(showLoadingScreenFirst) {
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+
+      if (showLoadingScreenFirst) {
+        setTimeout(() => {
+          showScreen("loading");
+          setTimeout(() => {
+            notebookCard.classList.add("heartfelt-mode");
+            showScreen("final");
+          }, 3500);
+        }, 1500);
+      } else {
+        setTimeout(() => {
+          document.getElementById("loading-status-text").textContent = "Wait... let's rewrite this ending...";
+          showScreen("loading");
+          setTimeout(() => {
+            notebookCard.classList.add("heartfelt-mode");
+            showScreen("final");
+          }, 3500);
+        }, 1500);
+      }
+    }
+
+    btnNo.addEventListener("click", () => {
+      triggerBubbleMessage("Fair enough... nobody likes a sad ending.");
+      proceedWithFiveSecondDelay(false);
+    });
+
+    btnYes.addEventListener("click", () => {
+      yesClickCount++;
+      if (yesClickCount === 1) {
+        triggerBubbleMessage("no.");
+      } else if (yesClickCount === 2) {
+        triggerBubbleMessage("no...");
+      } else if (yesClickCount === 3) {
+        triggerBubbleMessage("...");
+      } else if (yesClickCount === 4) {
+        triggerBubbleMessage("ayus-ayusin mo. ako na magpili para sau maya.");
+      } else if (yesClickCount >= 5) {
+        triggerBubbleMessage("you have chosen no as answer, proceeding to the next page");
+        proceedWithFiveSecondDelay(true);
+      }
+    });
+
+    // Step 8: YouTube Unlisted Video Pop-up Modal (Mutes music while open, unmutes when closed)
+    const videoModal = document.getElementById("video-modal");
+    const youtubeIframe = document.getElementById("youtube-iframe");
+    let wasMutedBeforeVideo = false;
+
+    document.getElementById("open-video-btn").addEventListener("click", () => {
+      videoPopupOpen = true;
+      wasMutedBeforeVideo = isMuted;
+      setMusicMuted(true, true);
+      youtubeIframe.src = `https://www.youtube.com/embed/${STORY_CONFIG.youtubeVideoId}?autoplay=1&rel=0`;
+      videoModal.classList.add("open");
+    });
+
+    function closeVideoModal() {
+      videoModal.classList.remove("open");
+      youtubeIframe.src = "";
+      videoPopupOpen = false;
+      if (!wasMutedBeforeVideo) {
+        setMusicMuted(false, true);
+      }
+    }
+
+    document.getElementById("close-video-btn").addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+  </script>
+</body>
+</html>
