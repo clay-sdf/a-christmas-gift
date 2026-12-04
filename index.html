@@ -4,6 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Christmas Gift from Miguel</title>
+
+  <!-- =========================================================
+       FAVICON PLACEHOLDERS (Add your icon files in /images)
+       ========================================================= -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+  <!-- =========================================================
+       FACEBOOK MESSENGER / OPEN GRAPH EMBED BANNER PLACEHOLDERS
+       (Replace YOUR-USERNAME & repo name with your live GitHub Pages URL)
+       ========================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 A Christmas Gift from Miguel" />
+  <meta property="og:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/christmas-gift/" />
+  <!-- Recommended banner size for Messenger preview: 1200x630px -->
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/christmas-gift/images/og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / Fallback Link Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎄 A Christmas Gift from Miguel" />
+  <meta name="twitter:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
+  <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/christmas-gift/images/og-banner.jpg" />
+
   <!-- Handwritten & Clean Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,6 +421,55 @@
     /* =========================================================
        STEP 2: STORY PAGE VIEW
        ========================================================= */
+
+    /* =========================================================
+       VISITED PAGES QUICK-JUMP BAR
+       ========================================================= */
+    .visited-pages-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed rgba(30, 32, 34, 0.45);
+      border-radius: 8px;
+    }
+
+    .visited-pages-bar.has-history {
+      display: flex;
+    }
+
+    .visited-label {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .visited-pill-btn {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      padding: 3px 11px;
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink-black);
+      box-shadow: 2px 2px 0px var(--ink-black);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .visited-pill-btn:hover {
+      background: #fff3cd;
+      transform: translateY(-2px);
+    }
+
+    .visited-pill-btn.current-page {
+      background: #d8f3dc;
+      font-weight: bold;
+    }
+
     .story-header {
       display: flex;
       justify-content: space-between;
@@ -855,9 +930,8 @@
   <!-- BACKGROUND STACKED IMAGES CONTAINER -->
   <div id="background-stack" aria-hidden="true"></div>
 
-  <!-- TWO-TRACK BACKGROUND LOOPING SONG PLAYERS -->
+  <!-- LOCAL /music/ LOOPING AUDIO PLAYER -->
   <audio id="bg-music-audio" loop preload="auto"></audio>
-  <div id="yt-bg-music-holder" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;"></div>
 
   <!-- FLOATING MUSIC TOGGLE PILL -->
   <button class="music-pill" id="music-toggle-btn" title="Mute / Unmute Background Music">
@@ -884,6 +958,12 @@
 
     <!-- STEP 2: INTERACTIVE STORY SCREEN -->
     <section class="screen" id="screen-story">
+      <!-- Visited Pages Navigation Bar (shows Page 1 and any pages already visited) -->
+      <div class="visited-pages-bar" id="visited-pages-bar" aria-label="Visited story pages">
+        <span class="visited-label">Visited:</span>
+        <div id="visited-pills-container" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+
       <div class="story-header">
         <span class="story-book-title" id="story-main-title">Diary of a Wimpy Kid</span>
         <span class="page-badge" id="page-indicator">Page 1 of 3</span>
@@ -998,18 +1078,16 @@
     const STORY_CONFIG = {
       storyTitle: "Diary of a Wimpy Kid: Our Chapter",
 
-      // TWO LOOPING BACKGROUND SONGS:
+      // TWO LOOPING SONGS IN /music DIRECTORY:
       // 1) Default song from start:
-      song1Url: "", // e.g., "music/song1.mp3" (leave empty to use YouTube ID below)
-      song1YoutubeId: "aAkMkVFwAoo",
+      song1Url: "music/song1.mp3",
 
       // 2) Second song that starts AFTER a specific page is finished:
-      // Example: switchAfterPageNumber = 2 means once Page 2 is finished (moving to Page 3), Song 2 starts!
+      // Example: switchAfterPageNumber = 2 means once Page 2 is finished (moving to Page 3), song2.mp3 starts!
       switchAfterPageNumber: 2,
-      song2Url: "", // e.g., "music/song2.mp3" (leave empty to use YouTube ID below)
-      song2YoutubeId: "yXQVi649MwK",
+      song2Url: "music/song2.mp3",
 
-      backgroundSongVolume: 0.35, // 0.0 to 1.0 (for MP3 files)
+      backgroundSongVolume: 0.4, // 0.0 to 1.0
 
       // DELAY BEFORE STEP 7 (in milliseconds — 5000ms = 5 seconds):
       step7TransitionDelayMs: 5000,
@@ -1128,29 +1206,19 @@
     });
 
     /* =========================================================================
-       TWO-SONG LOOPING MUSIC & VIDEO MUTE/UNMUTE CONTROLLER
+       LOCAL /music/ TWO-SONG LOOPING CONTROLLER & VIDEO MUTE/UNMUTE
        ========================================================================= */
     const bgAudio = document.getElementById("bg-music-audio");
-    const ytMusicHolder = document.getElementById("yt-bg-music-holder");
     const musicToggleBtn = document.getElementById("music-toggle-btn");
     const musicLabel = document.getElementById("music-status-label");
 
-    let activeTrackIndex = 1; // 1 = Song 1 (default), 2 = Song 2 (after page switch)
-    let isMuted = false; // Controlled by user toggle OR video pop-up state
+    let activeTrackIndex = 1; // 1 = music/song1.mp3, 2 = music/song2.mp3
+    let isMuted = false;
     let videoPopupOpen = false;
     let musicStarted = false;
 
-    function getTrackConfig(trackNum) {
-      if (trackNum === 2) {
-        return {
-          url: STORY_CONFIG.song2Url,
-          ytId: STORY_CONFIG.song2YoutubeId
-        };
-      }
-      return {
-        url: STORY_CONFIG.song1Url,
-        ytId: STORY_CONFIG.song1YoutubeId
-      };
+    function getTrackUrl(trackNum) {
+      return trackNum === 2 ? STORY_CONFIG.song2Url : STORY_CONFIG.song1Url;
     }
 
     function applyMuteVisualState() {
@@ -1166,47 +1234,36 @@
     function loadAndPlayTrack(trackNum, forceRestart = false) {
       const prevTrack = activeTrackIndex;
       activeTrackIndex = trackNum;
-      const track = getTrackConfig(trackNum);
+      const trackUrl = getTrackUrl(trackNum);
 
-      // If switching tracks while already started, stop previous source first
-      if (forceRestart || prevTrack !== trackNum) {
+      if (!trackUrl) return;
+
+      const resolvedUrl = new URL(trackUrl, window.location.href).href;
+      if (forceRestart || prevTrack !== trackNum || bgAudio.src !== resolvedUrl) {
         bgAudio.pause();
-        ytMusicHolder.innerHTML = "";
+        bgAudio.src = trackUrl;
+        bgAudio.load();
       }
 
-      if (track.url) {
-        if (bgAudio.src !== new URL(track.url, window.location.href).href || forceRestart) {
-          bgAudio.src = track.url;
-        }
-        bgAudio.volume = STORY_CONFIG.backgroundSongVolume;
-        bgAudio.muted = isMuted;
-        bgAudio.play().then(() => {
+      bgAudio.loop = true;
+      bgAudio.volume = STORY_CONFIG.backgroundSongVolume;
+      bgAudio.muted = isMuted;
+
+      const playPromise = bgAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
           musicStarted = true;
           applyMuteVisualState();
         }).catch(() => {
+          // Browser blocked autoplay before user interaction; will unlock on first click/tap
           applyMuteVisualState();
         });
-      } else if (track.ytId) {
-        // Note: For YouTube iframe audio, unmuting reliably works when not muted or via iframe src
-        const muteParam = isMuted ? 1 : 0;
-        ytMusicHolder.innerHTML = `<iframe width="1" height="1" src="https://www.youtube.com/embed/${track.ytId}?autoplay=1&loop=1&playlist=${track.ytId}&controls=0&mute=${muteParam}" allow="autoplay"></iframe>`;
-        musicStarted = true;
-        applyMuteVisualState();
       }
     }
 
     function setMusicMuted(muteState, fromVideoModal = false) {
       isMuted = muteState;
-
-      // Sync MP3 audio element
       bgAudio.muted = isMuted;
-
-      // If using YouTube background track, reload iframe with updated mute flag when started
-      const track = getTrackConfig(activeTrackIndex);
-      if (!track.url && track.ytId && musicStarted) {
-        const muteParam = isMuted ? 1 : 0;
-        ytMusicHolder.innerHTML = `<iframe width="1" height="1" src="https://www.youtube.com/embed/${track.ytId}?autoplay=1&loop=1&playlist=${track.ytId}&controls=0&mute=${muteParam}" allow="autoplay"></iframe>`;
-      }
 
       if (!fromVideoModal && !isMuted && !musicStarted) {
         loadAndPlayTrack(activeTrackIndex, true);
@@ -1220,12 +1277,12 @@
       loadAndPlayTrack(2, true);
     }
 
-    // Attempt default start of Song 1 on load
+    // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
     });
 
-    // Unlock Song 1 on first interaction if browser delayed autoplay
+    // Unlock music/song1.mp3 on first interaction if browser delayed autoplay
     function unlockDefaultSongOnFirstInteraction(e) {
       if (e.target.closest("#music-toggle-btn")) return;
       if (!musicStarted) {
@@ -1239,9 +1296,9 @@
     document.addEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
     document.addEventListener("keydown", unlockDefaultSongOnFirstInteraction);
 
-    // Toggle mute/unmute via bottom-right button
+    // Toggle mute/unmute via bottom-right pill
     musicToggleBtn.addEventListener("click", () => {
-      if (videoPopupOpen) return; // Video modal keeps music muted while open
+      if (videoPopupOpen) return;
       if (!musicStarted) {
         isMuted = false;
         loadAndPlayTrack(activeTrackIndex, true);
@@ -1254,9 +1311,39 @@
        APPLICATION FLOW LOGIC
        ========================================================================= */
     let currentPageIndex = 0;
+    let visitedPages = new Set([0]);
     let score = 0;
     let yesClickCount = 0;
     let stackedPhotoCount = 0;
+
+    const visitedPagesBar = document.getElementById("visited-pages-bar");
+    const visitedPillsContainer = document.getElementById("visited-pills-container");
+
+    function renderVisitedPagesBar() {
+      const sortedIndices = Array.from(visitedPages).sort((a, b) => a - b);
+      visitedPillsContainer.innerHTML = "";
+
+      if (sortedIndices.length === 0) {
+        visitedPagesBar.classList.remove("has-history");
+        return;
+      }
+
+      visitedPagesBar.classList.add("has-history");
+
+      sortedIndices.forEach((pageIdx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "visited-pill-btn" + (pageIdx === currentPageIndex ? " current-page" : "");
+        pill.textContent = pageIdx === 0 ? "Page 1 (Start)" : `Page ${pageIdx + 1}`;
+        pill.title = `Jump back to Page ${pageIdx + 1}`;
+        pill.addEventListener("click", () => {
+          currentPageIndex = pageIdx;
+          loadStoryPage(pageIdx);
+          showScreen("story");
+        });
+        visitedPillsContainer.appendChild(pill);
+      });
+    }
 
     const screens = {
       welcome: document.getElementById("screen-welcome"),
@@ -1293,11 +1380,14 @@
     });
 
     function loadStoryPage(index) {
+      currentPageIndex = index;
+      visitedPages.add(index);
       const page = STORY_CONFIG.pages[index];
       document.getElementById("page-indicator").textContent =
         `Page ${index + 1} of ${STORY_CONFIG.pages.length}`;
       document.getElementById("story-page-img").src = page.pageImage;
       document.getElementById("story-page-text").textContent = page.pageText;
+      renderVisitedPagesBar();
       triggerNotebookWobble();
     }
 
@@ -1396,7 +1486,7 @@
       stackedPhotoCount++;
     }
 
-    // Step 4: Next page OR Score Tally (Triggers Song 2 after configured page is finished!)
+    // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
       const finishedPageNumber = currentPageIndex + 1;
       triviaModal.classList.remove("open");
