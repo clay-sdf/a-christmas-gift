@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Christmas Gift from Miguel</title>
+  <title>A simple gift for christmas from Migs</title>
 
   <!-- =========================================================
        FAVICON PLACEHOLDERS (Add your icon files in /images)
@@ -16,7 +16,7 @@
        (Replace YOUR-USERNAME & repo name with your live GitHub Pages URL)
        ========================================================= -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🎄 A Christmas Gift from Miguel" />
+  <meta property="og:title" content="🎄 A Christmas Gift from Migs" />
   <meta property="og:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
   <meta property="og:url" content="https://clay-sdf.github.io/a-christmas-gift/" />
   <!-- Replace YOUR_FB_APP_ID with your Facebook App ID if you have one -->
@@ -29,7 +29,7 @@
 
   <!-- Twitter / Fallback Link Preview Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="🎄 A Christmas Gift from Miguel" />
+  <meta name="twitter:title" content="🎄 A Christmas Gift from Migs" />
   <meta name="twitter:description" content="Miguel sent you a little Christmas story. Click to open your gift!" />
   <meta name="twitter:image" content="https://clay-sdf.github.io/a-christmas-gift/images/og-banner.jpg" />
 
@@ -321,13 +321,24 @@
 
     body.viewing-bg-pics .stacked-photo {
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 1 !important;
     }
 
-    body.viewing-bg-pics .stacked-photo:hover {
-      transform: scale(1.16) rotate(0deg) !important;
-      z-index: 80 !important;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    body.viewing-bg-pics .stacked-photo.center-arranged {
+      top: var(--center-top) !important;
+      left: var(--center-left) !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: translate(-50%, -50%) scale(1.06) rotate(var(--center-rot)) !important;
+      z-index: 45;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+    }
+
+    body.viewing-bg-pics .stacked-photo.center-arranged:hover {
+      transform: translate(-50%, -50%) scale(1.2) rotate(0deg) !important;
+      z-index: 85 !important;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
     }
 
     .bg-view-banner {
@@ -585,6 +596,20 @@
     /* =========================================================
        STEP 1: WELCOME GIFT BOX
        ========================================================= */
+    .audio-start-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 auto 14px;
+      padding: 6px 16px;
+      background: #e6f4ea;
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      font-size: 1.05rem;
+      color: #1b4332;
+    }
+
     .welcome-box {
       text-align: center;
       padding: 20px 10px;
@@ -650,6 +675,168 @@
     @keyframes pulseHint {
       from { transform: scale(0.98); }
       to { transform: scale(1.04); }
+    }
+
+    /* =========================================================
+       STEP 1.2: SPOT THE WIMPY KID CLUE MINI-GAME
+       ========================================================= */
+    .clue-game-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .clue-game-sub {
+      font-size: 1.22rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .clue-boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 14px;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    @media (max-width: 480px) {
+      .clue-boxes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .clue-box-card {
+      background: #fffdf9;
+      border: var(--border-sketch);
+      box-shadow: var(--shadow-sketch);
+      border-radius: 10px;
+      padding: 18px 10px;
+      cursor: pointer;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.15rem;
+      color: var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .clue-box-card:hover {
+      background: #fff9db;
+      transform: translateY(-4px) rotate(-1.5deg);
+    }
+
+    .clue-box-emoji {
+      font-size: 2.5rem;
+    }
+
+    .clue-feedback {
+      min-height: 36px;
+      font-size: 1.18rem;
+      color: var(--accent-red);
+      margin-top: 8px;
+    }
+
+    /* =========================================================
+       STEP 1.5: PLAYFUL CHRISTMAS GIFT ROULETTE SPINNER
+       ========================================================= */
+    .roulette-stage {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .roulette-subtitle {
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .roulette-wheel-wrap {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 0 #1e2022);
+    }
+
+    .roulette-wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3.5px solid var(--ink-black);
+      box-shadow: 6px 6px 0px var(--ink-black);
+      background: conic-gradient(
+        #ffccd5 0deg 60deg,
+        #d8f3dc 60deg 120deg,
+        #fff3cd 120deg 180deg,
+        #d0ebff 180deg 240deg,
+        #f3d9fa 240deg 300deg,
+        #ffe8cc 300deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.1s cubic-bezier(0.16, 1, 0.25, 1);
+      position: relative;
+    }
+
+    .roulette-hub {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 3px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      z-index: 4;
+    }
+
+    .roulette-slot-label {
+      position: absolute;
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #1e2022;
+      background: rgba(255, 253, 249, 0.88);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #1e2022;
+      white-space: nowrap;
+    }
+
+    .roulette-slot-label.s0 { top: 18px; left: 50%; transform: translateX(-50%); }
+    .roulette-slot-label.s1 { top: 62px; right: 8px; transform: rotate(35deg); }
+    .roulette-slot-label.s2 { bottom: 56px; right: 10px; transform: rotate(-35deg); }
+    .roulette-slot-label.s3 { bottom: 16px; left: 50%; transform: translateX(-50%); }
+    .roulette-slot-label.s4 { bottom: 56px; left: 10px; transform: rotate(35deg); }
+    .roulette-slot-label.s5 { top: 62px; left: 8px; transform: rotate(-35deg); }
+
+    .roulette-result-box {
+      margin: 14px auto 20px;
+      padding: 12px 16px;
+      max-width: 480px;
+      background: #fff9db;
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 4px 4px 0px var(--ink-black);
+      border-radius: 10px;
+      font-size: 1.2rem;
+      line-height: 1.45;
     }
 
     /* =========================================================
@@ -1034,6 +1221,53 @@
       animation: playfulShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
+    .reply-bubble.no-chosen {
+      background: #ffccd5;
+      border: 3px solid #9e001c;
+      color: #7a0016;
+      box-shadow: 7px 7px 0px #9e001c;
+      animation: noChoiceDramatic 1.05s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes noChoiceDramatic {
+      0% { transform: scale(0.65) rotate(-10deg); opacity: 0.2; }
+      20% { transform: scale(1.18) rotate(7deg); opacity: 1; }
+      40% { transform: scale(0.9) rotate(-8deg); }
+      58% { transform: scale(1.14) rotate(6deg); }
+      76% { transform: scale(0.96) rotate(-4deg); }
+      90% { transform: scale(1.07) rotate(2deg); }
+      100% { transform: scale(1.04) rotate(-1deg); }
+    }
+
+    .btn-no.selected-no {
+      background: #e61938;
+      color: #fff;
+      border-width: 3px;
+      box-shadow: 7px 7px 0px #1e2022;
+      animation: noButtonStamp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes noButtonStamp {
+      0% { transform: scale(0.75) rotate(0deg); }
+      30% { transform: scale(1.24) rotate(-10deg); }
+      55% { transform: scale(0.92) rotate(8deg); }
+      80% { transform: scale(1.15) rotate(-5deg); }
+      100% { transform: scale(1.12) rotate(-3deg); }
+    }
+
+    .no-screen-flash {
+      animation: noScreenShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes noScreenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-10px, 4px) rotate(-1.5deg); }
+      30% { transform: translate(10px, -4px) rotate(1.5deg); }
+      45% { transform: translate(-8px, -3px) rotate(-1deg); }
+      60% { transform: translate(8px, 3px) rotate(1deg); }
+      75% { transform: translate(-4px, 2px) rotate(-0.5deg); }
+    }
+
     @keyframes playfulShake {
       0%, 100% { transform: translateX(0) rotate(0deg); }
       20% { transform: translateX(-8px) rotate(-2deg); }
@@ -1192,12 +1426,68 @@
     <!-- STEP 1: WELCOME SCREEN -->
     <section class="screen active" id="screen-welcome">
       <div class="welcome-box">
+        <div class="audio-start-notice" role="note">🔊 Turn on your audio for better experience</div>
         <h1 class="welcome-title">Merry Christmas ky!</h1>
         <p class="welcome-sub">usto mo chuychuy na gift? hehe open mo.</p>
         <button class="gift-btn" id="open-gift-btn" aria-label="Open Christmas Gift">
           <span class="gift-icon">🎁</span>
           <span class="gift-hint">open gift</span>
         </button>
+      </div>
+    </section>
+
+    <!-- STEP 1.2: SPOT THE WIMPY KID CLUE MINI-GAME -->
+    <section class="screen" id="screen-clue-game">
+      <div class="clue-game-box">
+        <h2>🕵️ Spot the Wimpy Kid Clue!</h2>
+        <p class="clue-game-sub">Two boxes have random decoys—tap the gift box with the <strong>notebook/clue</strong> peeking out!</p>
+
+        <div class="clue-boxes-grid" id="clue-boxes-grid">
+          <button type="button" class="clue-box-card" data-clue="false">
+            <span class="clue-box-emoji">🎁🧦</span>
+            <span>Box A: Fuzzy Socks</span>
+          </button>
+          <button type="button" class="clue-box-card" data-clue="true">
+            <span class="clue-box-emoji">🎁📓</span>
+            <span>Box B: Ruled Notebook</span>
+          </button>
+          <button type="button" class="clue-box-card" data-clue="false">
+            <span class="clue-box-emoji">🎁🍬</span>
+            <span>Box C: Candy Cane</span>
+          </button>
+        </div>
+
+        <div class="clue-feedback" id="clue-feedback-text"></div>
+      </div>
+    </section>
+
+    <!-- STEP 1.5: CHRISTMAS GIFT ROULETTE SPINNER -->
+    <section class="screen" id="screen-roulette">
+      <div class="roulette-stage">
+        <h2>🎄 Christmas Gift Roulette!</h2>
+        <p class="roulette-subtitle">Spinning to see what surprise gift you get this Christmas...</p>
+
+        <div class="roulette-wheel-wrap">
+          <div class="roulette-pointer" aria-hidden="true">🔻</div>
+          <div class="roulette-wheel" id="roulette-wheel">
+            <span class="roulette-slot-label s0">🍫 Choco</span>
+            <span class="roulette-slot-label s1">🧸 Plushie</span>
+            <span class="roulette-slot-label s2">📖 Book</span>
+            <span class="roulette-slot-label s3">☕ Mug</span>
+            <span class="roulette-slot-label s4">🧦 Socks</span>
+            <span class="roulette-slot-label s5">✨ Magic</span>
+            <div class="roulette-hub" id="roulette-center-icon">🎁</div>
+          </div>
+        </div>
+
+        <div class="roulette-result-box" id="roulette-status-text">
+          Spinning the wheel... fate is deciding your gift!
+        </div>
+
+        <div class="actions-row" style="justify-content: center;">
+          <button class="btn" id="spin-again-btn" style="display:none;">🔄 Spin Again</button>
+          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Claim Your Book Gift →</button>
+        </div>
       </div>
     </section>
 
@@ -1270,6 +1560,7 @@
         <div class="final-actions-bar">
           <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
           <button type="button" class="btn-summary-outline" id="toggle-summary-btn">📖 Browse Story Summary</button>
+          <button type="button" class="btn-summary-outline" id="download-summary-pdf-btn">📄 Download Summary PDF</button>
         </div>
 
         <!-- Expandable Story Pages Summary Browser -->
@@ -1372,6 +1663,7 @@
 
       // FINAL MESSAGE UNLISTED YOUTUBE VIDEO ID (Step 8):
       youtubeVideoId: "3uSGL6PtR9E",
+      githubSummaryPdfUrl: "summary/christmas-gift-summary.pdf",
 
       // STORY PAGES:
       pages: [
@@ -1569,6 +1861,7 @@
           musicStarted = true;
           applyMuteVisualState();
         }).catch(() => {
+          // Browser blocked autoplay before user interaction; will unlock on first click/tap
           applyMuteVisualState();
         });
       }
@@ -1595,16 +1888,19 @@
         return;
       }
 
+      // Smoothly fade out Song 1, swap source to Song 2 at 0 volume, then fade in Song 2
       fadeAudioVolume(0, fadeDuration, () => {
         loadAndPlayTrack(2, true, 0);
         fadeAudioVolume(STORY_CONFIG.backgroundSongVolume, fadeDuration);
       });
     }
 
+    // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
     });
 
+    // Unlock music/song1.mp3 on first interaction if browser delayed autoplay
     function unlockDefaultSongOnFirstInteraction(e) {
       if (e.target.closest("#music-toggle-btn")) return;
       if (!musicStarted) {
@@ -1618,6 +1914,7 @@
     document.addEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
     document.addEventListener("keydown", unlockDefaultSongOnFirstInteraction);
 
+    // Toggle mute/unmute via bottom-right pill
     musicToggleBtn.addEventListener("click", () => {
       if (videoPopupOpen) return;
       if (!musicStarted) {
@@ -1633,7 +1930,7 @@
        ========================================================================= */
     let currentPageIndex = 0;
     let visitedPages = new Set([0]);
-    let completedPages = new Set();
+    let completedPages = new Set(); // Pages where Q&A + background image stack already happened once
     let score = 0;
     let yesClickCount = 0;
     let stackedPhotoCount = 0;
@@ -1669,6 +1966,8 @@
 
     const screens = {
       welcome: document.getElementById("screen-welcome"),
+      clueGame: document.getElementById("screen-clue-game"),
+      roulette: document.getElementById("screen-roulette"),
       story: document.getElementById("screen-story"),
       score: document.getElementById("screen-score"),
       loading: document.getElementById("screen-loading"),
@@ -1690,12 +1989,76 @@
       triggerNotebookWobble();
     }
 
+    // Step 1 -> Step 1.2 (Spot the Wimpy Kid Clue) -> Step 1.5 (Gift Roulette) -> Step 2 (Book Story)
+    const rouletteWheel = document.getElementById("roulette-wheel");
+    const rouletteStatusText = document.getElementById("roulette-status-text");
+    const rouletteCenterIcon = document.getElementById("roulette-center-icon");
+    const spinAgainBtn = document.getElementById("spin-again-btn");
+    const claimBookGiftBtn = document.getElementById("claim-book-gift-btn");
+    let rouletteSpinDeg = 0;
+    let isSpinningRoulette = false;
+
+    function runGiftRouletteSpin(isRetry = false) {
+      if (isSpinningRoulette) return;
+      isSpinningRoulette = true;
+      spinAgainBtn.style.display = "none";
+      claimBookGiftBtn.style.display = "none";
+      rouletteCenterIcon.textContent = "🎡";
+      rouletteStatusText.textContent = isRetry
+        ? "Re-rolling Christmas magic... maybe something else will show up?"
+        : "Spinning the Christmas gift roulette...";
+
+      // Landing angle around 150deg so "📖 Book" slice aligns cleanly under top pointer
+      const extraSpins = 4 * 360;
+      const targetMod = 150 + Math.floor(Math.random() * 20);
+      rouletteSpinDeg += extraSpins + ((targetMod - (rouletteSpinDeg % 360) + 360) % 360);
+      rouletteWheel.style.transform = `rotate(${rouletteSpinDeg}deg)`;
+
+      setTimeout(() => {
+        isSpinningRoulette = false;
+        rouletteCenterIcon.textContent = "📖";
+        rouletteStatusText.innerHTML = isRetry
+          ? "<strong>Plot twist!</strong> No matter how you spin it, your Christmas gift is a <strong>Wimpy Kid Story Book</strong>! 📖🎄"
+          : "<strong>It landed on BOOK!</strong> Your Christmas reward is this <strong>Wimpy Kid Story Book</strong>! 📖🎁";
+        spinAgainBtn.style.display = "inline-flex";
+        claimBookGiftBtn.style.display = "inline-flex";
+        spawnClickBurst(window.innerWidth / 2, window.innerHeight / 2, ["📖", "🎄", "✨", "🎁"]);
+      }, 3150);
+    }
+
+    const clueFeedbackText = document.getElementById("clue-feedback-text");
+
     document.getElementById("open-gift-btn").addEventListener("click", (e) => {
       if (!musicStarted) {
         loadAndPlayTrack(1, true);
       }
       spawnClickBurst(e.clientX, e.clientY, ["🎁", "🎄", "✨", "❤️", "❄️"]);
       document.getElementById("story-main-title").textContent = STORY_CONFIG.storyTitle;
+      clueFeedbackText.textContent = "";
+      showScreen("clueGame");
+    });
+
+    document.querySelectorAll(".clue-box-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        const isClue = card.getAttribute("data-clue") === "true";
+        if (!isClue) {
+          clueFeedbackText.textContent = "Nope, that's just a holiday decoy! Look for the notebook clue.";
+          return;
+        }
+        clueFeedbackText.textContent = "Clue found! Spinning your Christmas gift roulette...";
+        spawnClickBurst(e.clientX, e.clientY, ["📓", "✨", "🎄", "🎁"]);
+        setTimeout(() => {
+          showScreen("roulette");
+          runGiftRouletteSpin(false);
+        }, 550);
+      });
+    });
+
+    spinAgainBtn.addEventListener("click", () => {
+      runGiftRouletteSpin(true);
+    });
+
+    claimBookGiftBtn.addEventListener("click", () => {
       loadStoryPage(0);
       showScreen("story");
     });
@@ -1712,6 +2075,7 @@
       triggerNotebookWobble();
     }
 
+    // Step 2: Done reading -> Open Trivia Pop-up
     const triviaModal = document.getElementById("trivia-modal");
     const questionView = document.getElementById("modal-question-view");
     const revealView = document.getElementById("modal-reveal-view");
@@ -1732,6 +2096,7 @@
     }
 
     document.getElementById("done-reading-btn").addEventListener("click", () => {
+      // Do not repeat Q&A or background image stacking if this page was already completed once
       if (completedPages.has(currentPageIndex)) {
         advanceFromStoryPage();
         return;
@@ -1756,6 +2121,7 @@
       triviaModal.classList.add("open");
     });
 
+    // Step 3: Handle answer -> Reveal image + explanation + Stack image in background
     function handleAnswerSelection(selectedIndex) {
       if (completedPages.has(currentPageIndex)) return;
       completedPages.add(currentPageIndex);
@@ -1829,11 +2195,13 @@
       updateMinimizeButtonVisibility();
     }
 
+    // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
       triviaModal.classList.remove("open");
       advanceFromStoryPage();
     });
 
+    // Step 5: Tally score and personalized feedback
     function showScoreScreen() {
       const total = STORY_CONFIG.pages.length;
       document.getElementById("final-score-text").textContent = `${score}/${total}`;
@@ -1850,15 +2218,19 @@
       showScreen("score");
     }
 
+    // Step 6: Playful Yes / No Button Logic with 5-second delay before Step 7
     const replyBubble = document.getElementById("yes-reply-bubble");
     const btnYes = document.getElementById("btn-like-yes");
     const btnNo = document.getElementById("btn-like-no");
 
-    function triggerBubbleMessage(text) {
+    function triggerBubbleMessage(text, isNoChoice = false) {
       replyBubble.textContent = text;
-      replyBubble.classList.remove("visible");
+      replyBubble.classList.remove("visible", "no-chosen");
       void replyBubble.offsetWidth;
       replyBubble.classList.add("visible");
+      if (isNoChoice) {
+        replyBubble.classList.add("no-chosen");
+      }
     }
 
     function proceedWithFiveSecondDelay(showLoadingScreenFirst) {
@@ -1886,7 +2258,19 @@
     }
 
     btnNo.addEventListener("click", () => {
-      triggerBubbleMessage("Fair enough... nobody likes a sad ending.");
+      btnNo.classList.remove("selected-no");
+      void btnNo.offsetWidth;
+      btnNo.classList.add("selected-no");
+      btnYes.classList.remove("btn-yes");
+      notebookCard.classList.remove("no-screen-flash");
+      void notebookCard.offsetWidth;
+      notebookCard.classList.add("no-screen-flash");
+      spawnClickBurst(
+        btnNo.getBoundingClientRect().left + btnNo.offsetWidth / 2,
+        btnNo.getBoundingClientRect().top + btnNo.offsetHeight / 2,
+        ["✖️", "🛑", "💔", "🎬", "✨", "🔥"]
+      );
+      triggerBubbleMessage("✖️ BIG NO CHOSEN! Fair enough... nobody likes a sad ending.", true);
       proceedWithFiveSecondDelay(false);
     });
 
@@ -1901,7 +2285,8 @@
       } else if (yesClickCount === 4) {
         triggerBubbleMessage("ayus-ayusin mo. ako na magpili para sau maya.");
       } else if (yesClickCount >= 5) {
-        triggerBubbleMessage("you have chosen no as answer, proceeding to the next page");
+        btnNo.classList.add("selected-no");
+        triggerBubbleMessage("✖️ You chose NO — proceeding to the next page", true);
         proceedWithFiveSecondDelay(true);
       }
     });
@@ -1921,16 +2306,54 @@
       }
     }
 
+    function arrangeBackgroundPhotosInCenter() {
+      const cards = Array.from(backgroundStack.querySelectorAll(".stacked-photo"));
+      const total = cards.length;
+      if (total === 0) return;
+
+      const cols = Math.min(total, 3);
+      const rows = Math.ceil(total / cols);
+
+      cards.forEach((card, idx) => {
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const rowCount = (r === rows - 1) ? (total - r * cols) : cols;
+
+        const spreadX = Math.min(26, 56 / Math.max(rowCount, 1));
+        const offsetCol = c - (rowCount - 1) / 2;
+        const centerLeftPct = 50 + offsetCol * spreadX;
+
+        const spreadY = Math.min(22, 42 / Math.max(rows, 1));
+        const offsetRow = r - (rows - 1) / 2;
+        const centerTopPct = 50 + offsetRow * spreadY;
+
+        const rotDeg = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2));
+        card.style.setProperty("--center-left", `${centerLeftPct}%`);
+        card.style.setProperty("--center-top", `${centerTopPct}%`);
+        card.style.setProperty("--center-rot", `${rotDeg}deg`);
+        card.classList.add("center-arranged");
+      });
+    }
+
+    function restoreBackgroundPhotosToCorners() {
+      const cards = Array.from(backgroundStack.querySelectorAll(".stacked-photo"));
+      cards.forEach((card) => {
+        card.classList.remove("center-arranged");
+      });
+    }
+
     function setNotebookMinimized(minimized) {
       isNotebookMinimized = minimized;
       if (isNotebookMinimized) {
         notebookCard.classList.add("minimized");
         document.body.classList.add("viewing-bg-pics");
+        arrangeBackgroundPhotosInCenter();
         minimizeBtnIcon.textContent = "📖";
         minimizeBtnLabel.textContent = "Back to Story";
       } else {
         notebookCard.classList.remove("minimized");
         document.body.classList.remove("viewing-bg-pics");
+        restoreBackgroundPhotosToCorners();
         minimizeBtnIcon.textContent = "🖼️";
         minimizeBtnLabel.textContent = "View Background Pics";
       }
@@ -1992,25 +2415,171 @@
       renderSummaryPage(summaryIndex + 1);
     });
 
+    /* =========================================================================
+       STORY SUMMARY PDF DOWNLOADER (PURE CLIENT-SIDE PDF GENERATION)
+       ========================================================================= */
+    function escapePdfText(str) {
+      return String(str || "")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function wrapPdfLines(text, maxChars = 78) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        if (!current) {
+          current = word;
+        } else if ((current + " " + word).length <= maxChars) {
+          current += " " + word;
+        } else {
+          lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function buildStorySummaryPdfBlob() {
+      const lines = [];
+      lines.push(STORY_CONFIG.storyTitle || "A simple gift for christmas from Migs");
+      lines.push("Christmas Gift Story Summary");
+      lines.push("------------------------------------------------------------");
+      lines.push(`Final Trivia Score: ${score}/${STORY_CONFIG.pages.length}`);
+      lines.push("");
+
+      STORY_CONFIG.pages.forEach((p, idx) => {
+        lines.push(`Page ${idx + 1}:`);
+        wrapPdfLines(p.pageText, 76).forEach(l => lines.push("  " + l));
+        lines.push(`  Memory Note:`);
+        wrapPdfLines(p.answerExplanation, 74).forEach(l => lines.push("    " + l));
+        lines.push("");
+      });
+
+      const ops = ["BT", "/F1 12 Tf", "50 740 Td", "16 TL"];
+      lines.slice(0, 42).forEach((line, i) => {
+        if (i === 0) {
+          ops.push("/F1 16 Tf");
+          ops.push(`(${escapePdfText(line)}) Tj`);
+          ops.push("/F1 11 Tf");
+        } else {
+          ops.push(`T* (${escapePdfText(line)}) Tj`);
+        }
+      });
+      ops.push("ET");
+      const streamContent = ops.join("\n");
+
+      const objects = [
+        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+        `4 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`,
+        "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n"
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += "0000000000 65535 f \n";
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    document.getElementById("download-summary-pdf-btn").addEventListener("click", async () => {
+      const ghPdfUrl = STORY_CONFIG.githubSummaryPdfUrl || "summary/christmas-gift-summary.pdf";
+      try {
+        const res = await fetch(ghPdfUrl, { cache: "no-store" });
+        if (res.ok) {
+          const pdfBlob = await res.blob();
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "christmas-gift-summary.pdf";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          return;
+        }
+      } catch (_) {}
+
+      const fallbackBlob = buildStorySummaryPdfBlob();
+      const fallbackUrl = URL.createObjectURL(fallbackBlob);
+      const a = document.createElement("a");
+      a.href = fallbackUrl;
+      a.download = "christmas-gift-summary.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(fallbackUrl), 1500);
+    });
+
     // Step 8: YouTube Unlisted Video Pop-up Modal (Mutes music while open, unmutes when closed)
     const videoModal = document.getElementById("video-modal");
     const youtubeIframe = document.getElementById("youtube-iframe");
     let wasMutedBeforeVideo = false;
+    let wasPlayingBeforeVideo = false;
 
     document.getElementById("open-video-btn").addEventListener("click", () => {
       videoPopupOpen = true;
       wasMutedBeforeVideo = isMuted;
+      wasPlayingBeforeVideo = musicStarted && !bgAudio.paused && !isMuted;
+      if (fadeIntervalId) {
+        clearInterval(fadeIntervalId);
+        fadeIntervalId = null;
+      }
       setMusicMuted(true, true);
       youtubeIframe.src = `https://www.youtube.com/embed/${STORY_CONFIG.youtubeVideoId}?autoplay=1&rel=0`;
       videoModal.classList.add("open");
     });
 
+    function resumeBackgroundMusicAfterVideo() {
+      isMuted = false;
+      bgAudio.muted = false;
+      if (!bgAudio.src) {
+        loadAndPlayTrack(activeTrackIndex, true, STORY_CONFIG.backgroundSongVolume);
+        return;
+      }
+      bgAudio.loop = true;
+      bgAudio.volume = STORY_CONFIG.backgroundSongVolume;
+      const p = bgAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          musicStarted = true;
+          applyMuteVisualState();
+        }).catch(() => {
+          loadAndPlayTrack(activeTrackIndex, true, STORY_CONFIG.backgroundSongVolume);
+        });
+      } else {
+        musicStarted = true;
+        applyMuteVisualState();
+      }
+    }
+
     function closeVideoModal() {
       videoModal.classList.remove("open");
       youtubeIframe.src = "";
       videoPopupOpen = false;
-      if (!wasMutedBeforeVideo) {
-        setMusicMuted(false, true);
+      if (!wasMutedBeforeVideo || wasPlayingBeforeVideo) {
+        setTimeout(() => {
+          resumeBackgroundMusicAfterVideo();
+        }, 120);
+      } else {
+        applyMuteVisualState();
       }
     }
 
@@ -2021,4 +2590,3 @@
   </script>
 </body>
 </html>
-```[cite: 16]
