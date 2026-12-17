@@ -1644,20 +1644,20 @@
           <div class="roulette-wheel" id="roulette-wheel">
             <span class="roulette-slot-label s0">🍫 Choco</span>
             <span class="roulette-slot-label s1">🧸 Plushie</span>
-            <span class="roulette-slot-label s2">📖 Book</span>
+            <span class="roulette-slot-label s2" id="roulette-book-label">❓ Mystery</span>
             <span class="roulette-slot-label s3">☕ Mug</span>
             <span class="roulette-slot-label s4">🧦 Socks</span>
             <span class="roulette-slot-label s5">✨ Magic</span>
-            <div class="roulette-hub" id="roulette-center-icon">🎁</div>
+            <div class="roulette-hub" id="roulette-center-icon">❓</div>
           </div>
         </div>
 
         <div class="roulette-result-box" id="roulette-status-text">
-          Spinning the wheel... fate is deciding your gift!
+          Spinning the wheel... fate is deciding your mystery gift!
         </div>
 
         <div class="actions-row" style="justify-content: center;">
-          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Unlock Your Book Gift &rarr;</button>
+          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Continue to Clue Game &rarr;</button>
         </div>
       </div>
     </section>
@@ -1807,6 +1807,7 @@
 
         <div class="final-actions-bar">
           <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
+          <a class="btn btn-summary-outline" id="show-summary-pdf-btn" href="summary/christmas-gift-summary.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">📖 Read Story Again</a>
         </div>
 
       </div>
@@ -2115,6 +2116,10 @@
     // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
+      const summaryPdfBtn = document.getElementById("show-summary-pdf-btn");
+      if (summaryPdfBtn && STORY_CONFIG.githubSummaryPdfUrl) {
+        summaryPdfBtn.href = STORY_CONFIG.githubSummaryPdfUrl;
+      }
     });
 
     // Unlock music/song1.mp3 on first interaction if browser delayed autoplay
@@ -2211,20 +2216,35 @@
     const rouletteWheel = document.getElementById("roulette-wheel");
     const rouletteStatusText = document.getElementById("roulette-status-text");
     const rouletteCenterIcon = document.getElementById("roulette-center-icon");
+    const rouletteBookLabel = document.getElementById("roulette-book-label");
     const claimBookGiftBtn = document.getElementById("claim-book-gift-btn");
     let rouletteSpinDeg = 0;
     let isSpinningRoulette = false;
+    let bookGiftRevealed = false;
+
+    function resetRouletteMysteryState() {
+      bookGiftRevealed = false;
+      if (rouletteBookLabel) rouletteBookLabel.textContent = "❓ Mystery";
+      rouletteCenterIcon.textContent = "❓";
+    }
+
+    function revealBookGiftAfterScramble() {
+      bookGiftRevealed = true;
+      if (rouletteBookLabel) rouletteBookLabel.textContent = "📖 Book";
+      rouletteCenterIcon.textContent = "📖";
+    }
 
     function runGiftRouletteSpin() {
       if (isSpinningRoulette) return;
       isSpinningRoulette = true;
+      resetRouletteMysteryState();
       claimBookGiftBtn.style.display = "none";
       rouletteCenterIcon.textContent = "🎡";
       rouletteStatusText.textContent = "Spinning the Christmas gift roulette...";
 
       // In CSS conic-gradient, 0deg is top (12 o'clock).
-      // The "📖 Book" slice (s2) spans 120deg..180deg with its center at 150deg.
-      // Rotating clockwise by 210deg brings 150deg + 210deg = 360deg (0deg), placing 📖 Book directly under the top 🔻 arrow!
+      // The mystery slice (s2) spans 120deg..180deg with its center at 150deg.
+      // Rotating clockwise by 210deg brings 150deg + 210deg = 360deg (0deg) directly under the top 🔻 arrow.
       const extraSpins = 5 * 360;
       const targetMod = 210;
       rouletteSpinDeg += extraSpins + ((targetMod - (rouletteSpinDeg % 360) + 360) % 360);
@@ -2232,11 +2252,11 @@
 
       setTimeout(() => {
         isSpinningRoulette = false;
-        rouletteCenterIcon.textContent = "📖";
+        rouletteCenterIcon.textContent = "❓";
         rouletteStatusText.innerHTML =
-          "<strong>The arrow landed right on BOOK!</strong> Your Christmas gift is this <strong>Wimpy Kid Story Book</strong>! 📖🎁";
+          "<strong>The arrow landed on a MYSTERY GIFT!</strong> Solve the scrambled word clue next to reveal what it is!";
         claimBookGiftBtn.style.display = "inline-flex";
-        spawnClickBurst(window.innerWidth / 2, window.innerHeight / 2, ["📖", "🎄", "✨", "🎁"]);
+        spawnClickBurst(window.innerWidth / 2, window.innerHeight / 2, ["❓", "🎄", "✨", "🎁"]);
       }, 3150);
     }
 
@@ -2294,12 +2314,13 @@
       if (chosenTileIndices.length < SCRAMBLE_TARGET_WORD.length) return;
       const guess = chosenTileIndices.map((i) => SCRAMBLE_LETTERS[i]).join("");
       if (guess === SCRAMBLE_TARGET_WORD) {
+        revealBookGiftAfterScramble();
         clueFeedbackText.style.color = "var(--accent-green)";
-        clueFeedbackText.textContent = "✓ DIARY! Unlocked! Opening your Wimpy Kid Story Book...";
-        spawnClickBurst(burstX || window.innerWidth / 2, burstY || window.innerHeight / 2, ["📓", "✨", "🎄", "🎁"]);
+        clueFeedbackText.textContent = "✓ DIARY! Mystery gift revealed: It's a Wimpy Kid Story Book! Opening now...";
+        spawnClickBurst(burstX || window.innerWidth / 2, burstY || window.innerHeight / 2, ["📖", "📓", "✨", "🎄", "🎁"]);
         setTimeout(() => {
           showScreen("bookCover");
-        }, 650);
+        }, 900);
       } else {
         clueFeedbackText.style.color = "var(--accent-red)";
         clueFeedbackText.textContent = `"${guess}" isn't quite right—tap a slot or Clear Letters to try again!`;
@@ -2510,7 +2531,7 @@
       }
     }
 
-    function proceedWithFiveSecondDelay(showLoadingScreenFirst) {
+    function proceedWithNoAnswerDelay(showLoadingScreenFirst) {
       btnYes.disabled = true;
       btnNo.disabled = true;
 
@@ -2521,7 +2542,7 @@
             notebookCard.classList.add("heartfelt-mode");
             showScreen("final");
           }, 3500);
-        }, 1500);
+        }, 5000);
       } else {
         setTimeout(() => {
           document.getElementById("loading-status-text").textContent = "Wait... let's rewrite this ending...";
@@ -2530,7 +2551,7 @@
             notebookCard.classList.add("heartfelt-mode");
             showScreen("final");
           }, 3500);
-        }, 1500);
+        }, 5000);
       }
     }
 
@@ -2547,8 +2568,8 @@
         btnNo.getBoundingClientRect().top + btnNo.offsetHeight / 2,
         ["✖️", "🛑", "💔", "🎬", "✨", "🔥"]
       );
-      triggerBubbleMessage("✖️ BIG NO CHOSEN! Fair enough... nobody likes a sad ending.", true);
-      proceedWithFiveSecondDelay(false);
+      triggerBubbleMessage("✖️ You have chosen NO as answer — fair enough... nobody likes a sad ending.", true);
+      proceedWithNoAnswerDelay(false);
     });
 
     btnYes.addEventListener("click", () => {
@@ -2563,8 +2584,8 @@
         triggerBubbleMessage("ayus-ayusin mo. ako na magpili para sau maya.");
       } else if (yesClickCount >= 5) {
         btnNo.classList.add("selected-no");
-        triggerBubbleMessage("✖️ You chose NO — proceeding to the next page", true);
-        proceedWithFiveSecondDelay(true);
+        triggerBubbleMessage("✖️ You have chosen NO as answer — proceeding to the next page", true);
+        proceedWithNoAnswerDelay(true);
       }
     });
 
