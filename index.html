@@ -172,7 +172,7 @@
 
     .stacked-photo {
       position: absolute;
-      width: clamp(160px, 24vw, 275px);
+      width: clamp(135px, 18vw, 225px);
       background: #fffdf9;
       padding: 10px 10px 28px 10px;
       border: 2px solid #2b211e;
@@ -321,25 +321,130 @@
     }
 
     body.viewing-bg-pics .stacked-photo {
+      display: none !important;
+    }
+
+    .bg-page-groups-overlay {
+      position: fixed;
+      inset: 64px 16px 76px 16px;
+      z-index: 65;
+      display: none;
+      overflow-y: auto;
+      padding: 18px;
+      background: rgba(24, 15, 12, 0.88);
+      backdrop-filter: blur(6px);
+      border: 3px solid var(--ink-black);
+      border-radius: 14px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+    }
+
+    body.viewing-bg-pics .bg-page-groups-overlay {
+      display: block;
+      animation: springPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bg-groups-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(255, 243, 205, 0.45);
+      color: #fffdf9;
+    }
+
+    .bg-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bg-page-group-card {
+      background: #fdfbf7;
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 4px 4px 0px var(--ink-black);
+      border-radius: 10px;
+      padding: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .bg-page-group-card.maximized {
+      grid-column: 1 / -1;
+      background: #fffdf9;
+      box-shadow: 7px 7px 0px var(--ink-black);
+    }
+
+    .bg-page-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bg-page-group-title {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--ink-black);
+    }
+
+    .bg-page-group-meta {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .bg-page-toggle-btn {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      padding: 4px 12px;
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      background: #ffeb99;
+      color: var(--ink-black);
+      box-shadow: 2px 2px 0px var(--ink-black);
       cursor: pointer;
-      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-      opacity: 1 !important;
     }
 
-    body.viewing-bg-pics .stacked-photo.center-arranged {
-      top: var(--center-top) !important;
-      left: var(--center-left) !important;
-      right: auto !important;
-      bottom: auto !important;
-      transform: translate(-50%, -50%) scale(1.06) rotate(var(--center-rot)) !important;
-      z-index: 45;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+    .bg-page-toggle-btn:hover {
+      background: #ffe066;
     }
 
-    body.viewing-bg-pics .stacked-photo.center-arranged:hover {
-      transform: translate(-50%, -50%) scale(1.2) rotate(0deg) !important;
-      z-index: 85 !important;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+    .bg-page-photos-grid {
+      display: none;
+      margin-top: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .bg-page-group-card.maximized .bg-page-photos-grid {
+      display: grid;
+    }
+
+    .bg-group-photo-tile {
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 6px 6px 10px 6px;
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .bg-group-photo-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .bg-group-photo-caption {
+      font-family: 'Indie Flower', cursive;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-top: 6px;
+      color: #3a2c27;
     }
 
     .bg-view-banner {
@@ -1302,11 +1407,22 @@
       background: #ffccd5;
     }
 
+    .reveal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reveal-gallery.single-photo {
+      grid-template-columns: 1fr;
+    }
+
     .reveal-img-box {
       border: var(--border-sketch);
       padding: 6px;
       background: #fff;
-      margin-bottom: 14px;
+      margin-bottom: 0;
       box-shadow: 3px 3px 0px var(--ink-black);
     }
 
@@ -1315,6 +1431,14 @@
       max-height: 280px;
       object-fit: contain;
       display: block;
+    }
+
+    .reveal-img-caption {
+      font-family: 'Indie Flower', cursive;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 4px;
     }
 
     .reveal-explanation {
@@ -1555,6 +1679,57 @@
       height: 100%;
       border: 0;
     }
+  
+    /* Uniform image scaling across book cover, story pages, reveals & background stack */
+    .book-cover-frame {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 3 / 4;
+      background: #fffdf9;
+      border: 3.5px solid #1e2022;
+      box-shadow: 8px 10px 0px #1e2022;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 0 auto 20px;
+      overflow: hidden;
+    }
+
+    .book-cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .story-image-frame {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .story-image-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .reveal-img-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reveal-img-box img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
   </style>
 </head>
 <body>
@@ -1590,8 +1765,19 @@
     <span id="minimize-btn-label">View Background Pics</span>
   </button>
 
+  <div class="bg-page-groups-overlay" id="bg-page-groups-overlay" aria-label="Background photos grouped by page">
+    <div class="bg-groups-header">
+      <div>
+        <h2 style="margin:0;">🖼️ Memory Pictures by Page</h2>
+        <div style="font-size:1.05rem; opacity:0.9;">All pages are minimized by default — click Maximize on one page at a time.</div>
+      </div>
+      <button type="button" class="visited-pill-btn" id="minimize-all-pages-btn" style="background:#fff3cd;">Minimize All</button>
+    </div>
+    <div class="bg-groups-grid" id="bg-groups-grid"></div>
+  </div>
+
   <div class="bg-view-banner" id="bg-view-banner">
-    <span>✨ Hover or tap any photo to zoom</span>
+    <span>✨ Grouped per page (one maximized at a time)</span>
     <button type="button" class="visited-pill-btn" id="restore-notebook-btn" style="background:#ffeb99;">Restore Card</button>
   </div>
 
@@ -1618,7 +1804,7 @@
         <p class="scramble-game-sub">Tap the scrambled letters in order to spell the secret gift!</p>
 
         <div class="scramble-clue-card" id="scramble-clue-text">
-          💡 <strong>Clue:</strong> Something with ruled pages where stories &amp; secrets are kept—unscramble it to reveal the mystery gift!
+          💡 <strong>Clue:</strong> Something with ruled pages where stories & secrets are kept—unscramble it to reveal the mystery gift!
         </div>
 
         <div class="scramble-slots-row" id="scramble-slots-row" aria-label="Answer letter slots"></div>
@@ -1653,11 +1839,12 @@
         </div>
 
         <div class="roulette-result-box" id="roulette-status-text">
-          Spinning the wheel... fate is deciding your mystery gift!
+          Tap <strong>Spin the Wheel</strong> to see what surprise gift fate picks for you!
         </div>
 
         <div class="actions-row" style="justify-content: center;">
-          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Continue to Clue Game &rarr;</button>
+          <button class="btn btn-primary" id="spin-roulette-btn">🎡 Spin the Wheel</button>
+          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Continue to Clue Game →</button>
         </div>
       </div>
     </section>
@@ -1665,77 +1852,10 @@
     <!-- STEP 1.8: CUTE DIARY OF A WIMPY KID BOOK COVER PAGE -->
     <section class="screen" id="screen-book-cover">
       <div class="wimpy-cover-stage">
-        <div class="wimpy-book-jacket">
-          <div class="wimpy-cover-sticker">🎄 Christmas Edition</div>
-
-          <div class="wimpy-title-plaque">
-            <div class="wimpy-title-top">DIARY OF A</div>
-            <div class="wimpy-title-big">WIMPY KID</div>
-          </div>
-
-          <div class="wimpy-subtitle-banner">✨ Our Chapter ✨</div>
-
-          <div class="wimpy-doodle-panel">
-            <!-- Cute Hand-Drawn Wimpy Kid + Santa Hat & Notebook SVG Doodle -->
-            <svg class="wimpy-doodle-svg" viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Wimpy Kid Santa Doodle">
-              <!-- Ground scribble -->
-              <path d="M35 142 C65 139, 115 139, 145 142" stroke="#1e2022" stroke-width="3" stroke-linecap="round"/>
-              <!-- Little Christmas sparkles -->
-              <path d="M24 38 L24 48 M19 43 L29 43" stroke="#e6a817" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M154 30 L154 40 M149 35 L159 35" stroke="#e6a817" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="152" cy="68" r="3" fill="#c93b3b"/>
-              <circle cx="28" cy="76" r="3" fill="#2d6a4f"/>
-
-              <!-- Wimpy Kid 3 Hairs -->
-              <path d="M84 31 C80 20, 74 20, 76 31" stroke="#1e2022" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M90 30 C90 17, 86 17, 88 30" stroke="#1e2022" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M96 31 C101 20, 106 21, 101 32" stroke="#1e2022" stroke-width="2.8" stroke-linecap="round"/>
-
-              <!-- Santa Hat tilted cutely -->
-              <path d="M72 34 C76 14, 108 12, 118 28 C110 29, 105 33, 103 36 Z" fill="#e63946" stroke="#1e2022" stroke-width="2.6" stroke-linejoin="round"/>
-              <rect x="69" y="31" width="38" height="8" rx="4" fill="#ffffff" stroke="#1e2022" stroke-width="2.4"/>
-              <circle cx="121" cy="29" r="5.5" fill="#ffffff" stroke="#1e2022" stroke-width="2.4"/>
-
-              <!-- Round Head -->
-              <circle cx="90" cy="54" r="19" fill="#ffffff" stroke="#1e2022" stroke-width="3"/>
-              <!-- Cute Nose -->
-              <path d="M96 52 C104 52, 104 59, 96 59" fill="#ffffff" stroke="#1e2022" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Eyes -->
-              <circle cx="84" cy="50" r="2.3" fill="#1e2022"/>
-              <circle cx="93" cy="50" r="2.3" fill="#1e2022"/>
-              <!-- Rosy cute cheeks -->
-              <ellipse cx="79" cy="57" rx="3.2" ry="2" fill="#ff9ebb"/>
-              <ellipse cx="101" cy="58" rx="3.2" ry="2" fill="#ff9ebb"/>
-              <!-- Nervous cute smile -->
-              <path d="M83 62 Q90 67 96 62" stroke="#1e2022" stroke-width="2.4" stroke-linecap="round"/>
-
-              <!-- Torso & Backpack -->
-              <path d="M74 76 C66 79, 65 95, 73 99" fill="#2d6a4f" stroke="#1e2022" stroke-width="2.6"/>
-              <rect x="76" y="73" width="27" height="34" rx="5" fill="#ffffff" stroke="#1e2022" stroke-width="3"/>
-              <!-- Shorts -->
-              <rect x="76" y="101" width="27" height="12" fill="#1e2022"/>
-
-              <!-- Left Arm holding Diary -->
-              <path d="M76 80 L61 91 L72 96" stroke="#1e2022" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Right Arm waving -->
-              <path d="M103 80 L118 69" stroke="#1e2022" stroke-width="2.8" stroke-linecap="round"/>
-              <!-- Little red Diary in hand -->
-              <rect x="52" y="83" width="16" height="20" rx="2" transform="rotate(-10 52 83)" fill="#e63946" stroke="#1e2022" stroke-width="2.3"/>
-              <line x1="56" y1="88" x2="64" y2="87" stroke="#ffffff" stroke-width="2"/>
-
-              <!-- Legs & Shoes -->
-              <line x1="84" y1="113" x2="84" y2="135" stroke="#1e2022" stroke-width="3"/>
-              <line x1="96" y1="113" x2="96" y2="135" stroke="#1e2022" stroke-width="3"/>
-              <ellipse cx="87" cy="137" rx="8" ry="4" fill="#ffffff" stroke="#1e2022" stroke-width="2.6"/>
-              <ellipse cx="99" cy="137" rx="8" ry="4" fill="#ffffff" stroke="#1e2022" stroke-width="2.6"/>
-            </svg>
-            <div class="wimpy-doodle-caption">"A true(ish) Christmas story written by Migs"</div>
-          </div>
-
-          <div class="wimpy-author-strip">By Miguel (The Wimpy Kid) ✍️</div>
+        <div class="book-cover-frame">
+          <img id="book-cover-img" src="images/cover.jpg" alt="Diary of a Wimpy Kid Cover" />
         </div>
-
-        <button class="btn btn-primary" id="open-book-cover-btn">Open Book &rarr;</button>
+        <button class="btn btn-primary" id="open-book-cover-btn">Open Book →</button>
       </div>
     </section>
 
@@ -1749,7 +1869,7 @@
 
       <div class="story-header">
         <span class="story-book-title" id="story-main-title">Diary of a Wimpy Kid</span>
-        <span class="page-badge" id="page-indicator">Page 1 of 3</span>
+        <span class="page-badge" id="page-indicator">Page 1 of 16</span>
       </div>
 
       <div class="story-image-frame">
@@ -1759,7 +1879,7 @@
       <p class="story-caption" id="story-page-text"></p>
 
       <div class="actions-row">
-        <button class="btn btn-primary" id="done-reading-btn">Done Reading &rarr;</button>
+        <button class="btn btn-primary" id="done-reading-btn">Done Reading →</button>
       </div>
     </section>
 
@@ -1827,12 +1947,10 @@
       <!-- Part B: Reveal Image + Answer -->
       <div id="modal-reveal-view" class="reveal-animate" style="display: none;">
         <div class="reveal-badge" id="reveal-status-badge">Correct!</div>
-        <div class="reveal-img-box">
-          <img id="reveal-image" src="" alt="Answer Illustration" />
-        </div>
+        <div class="reveal-gallery single-photo" id="reveal-gallery"></div>
         <div class="reveal-explanation" id="reveal-answer-text"></div>
         <div class="actions-row">
-          <button class="btn btn-primary" id="next-page-btn">Continue &rarr;</button>
+          <button class="btn btn-primary" id="next-page-btn">Continue →</button>
         </div>
       </div>
     </div>
@@ -1843,7 +1961,7 @@
     <div class="video-modal-card">
       <div class="video-header">
         <span>A Message For You</span>
-        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">&times;</button>
+        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">×</button>
       </div>
       <div class="video-aspect">
         <iframe
@@ -1863,6 +1981,7 @@
        ========================================================================= */
     const STORY_CONFIG = {
       storyTitle: "Diary of a Wimpy Kid: Our Chapter",
+      bookCoverImage: "images/cover.jpg",
 
       // TWO LOOPING SONGS IN /music DIRECTORY:
       // 1) Default song from start:
@@ -1870,7 +1989,7 @@
 
       // 2) Second song that starts AFTER a specific page is finished:
       // Example: switchAfterPageNumber = 2 means once Page 2 is finished (moving to Page 3), song2.mp3 starts!
-      switchAfterPageNumber: 2,
+      switchAfterPageNumber: 9,
       song2Url: "music/song2.mp3",
 
       backgroundSongVolume: 0.4, // 0.0 to 1.0
@@ -1885,48 +2004,394 @@
 
       // STORY PAGES:
       pages: [
-        {
-          pageImage: "images/page1.jpg",
-          pageText: "Page 1: Once upon a time, there was a wimpy kid who always kept his thoughts scribbled inside a notebook...",
-          question: "What do you think happened next?",
-          choices: [
-            "He finally mustered the courage to say hello",
-            "He tripped over his own shoelaces and hid behind a locker",
-            "He wrote a secret note and forgot to give it"
-          ],
-          correctIndex: 1,
-          revealImage: "images/reveal1.jpg",
-          revealCaption: "Page 1 Memory",
-          answerExplanation: "Classic wimpy kid move! He completely panicked, tripped over his shoelaces, and pretended to tie them for five straight minutes."
-        },
-        {
-          pageImage: "images/page2.jpg",
-          pageText: "Page 2: Days turned into months, and every time she smiled, his brain forgot how to form normal sentences...",
-          question: "Trivia: What was his biggest weakness whenever she was around?",
-          choices: [
-            "Suddenly forgetting how to speak properly",
-            "Checking his phone every 3 seconds",
-            "Laughing way too loudly at unfunny jokes"
-          ],
-          correctIndex: 0,
-          revealImage: "images/reveal2.jpg",
-          revealCaption: "Page 2 Memory",
-          answerExplanation: "He forgot how to speak properly! Even a simple 'Hi' felt like rehearsing for a final exam."
-        },
-        {
-          pageImage: "images/page3.jpg",
-          pageText: "Page 3: In the end, because he was too afraid of getting hurt, the wimpy kid walked away without ever telling her how he truly felt...",
-          question: "How did this version of the wimpy kid's story end?",
-          choices: [
-            "With a grand romantic gesture",
-            "With silence and a quiet goodbye",
-            "With a comedy routine"
-          ],
-          correctIndex: 1,
-          revealImage: "images/reveal3.jpg",
-          revealCaption: "Page 3 Memory",
-          answerExplanation: "It ended with silence and a quiet goodbye—a sad ending written out of fear."
-        }
+              {
+                      "pageImage": "images/page1.jpg",
+                      "pageText": "A long time ago, in elementary school, Joy and Mike saw each other for the very first time. Well, not really \"met.\" They just saw each other from far away during a school event. They were total strangers. Different schools, different neighborhoods, different worlds.",
+                      "question": "What school event did the two usually met?",
+                      "choices": [
+                              "CTAA Meet",
+                              "DSPC",
+                              "MTAP Math Challenge",
+                              "An Interschool Program"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD",
+                      "wrongFeedback": "Hmm. Really? xD. Akala ko MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot. Pero baka mali ako…",
+                      "revealImages": [
+                              "images/reveal1-a.jpg"
+                      ],
+                      "revealCaption": "Page 1 Memory",
+                      "answerExplanation": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD"
+              },
+              {
+                      "pageImage": "images/page2.jpg",
+                      "pageText": "Then, fate started bringing them closer, little by little. They both passed a scholarship and ended up in the same high school. On enrollment day, they saw each other again. At first, they barely talked. Soon, they became good friends—the kind who would randomly call each other's names across the road and sometimes ride home together to their hometown.",
+                      "question": "What school event did the two first saw each once together again when they got to highschool.",
+                      "choices": [
+                              "First Day of Class - we were classmates under Section Diamond!",
+                              "At dormitory, the night before first day of school",
+                              "Somewhere in campus during first day programs",
+                              "Enrollment Day"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
+                      "wrongFeedback": "Ohh.. ala lang. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
+                      "revealImages": [
+                              "images/reveal2-a.jpg",
+                              "images/reveal2-b.jpg",
+                              "images/reveal2-c.jpg",
+                              "images/reveal2-d.jpg",
+                              "images/reveal2-e.jpg",
+                              "images/reveal2-f.jpg",
+                              "images/reveal2-g.jpg"
+                      ],
+                      "revealCaption": "Page 2 Memory",
+                      "answerExplanation": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?"
+              },
+              {
+                      "pageImage": "images/page3.jpg",
+                      "pageText": "Back then, Mike had a big crush on Kimmy, his childhood friend since elementary. In high school, Kimmy and Joy became close friends. And honestly? At first, Mike only got close to Joy so he could get closer to Kimmy. Meanwhile, Joy had her own life, met a suitor, and eventually got a boyfriend.",
+                      "question": "Who made the first chat?",
+                      "choices": [
+                              "Mike",
+                              "Joy"
+                      ],
+                      "correctIndex": 0,
+                      "correctFeedback": "Ang gAling!",
+                      "wrongFeedback": "Ba deay?",
+                      "revealImages": [
+                              "images/reveal3-a.jpg"
+                      ],
+                      "revealCaption": "Page 3 Memory",
+                      "answerExplanation": "Ang gAling!"
+              },
+              {
+                      "pageImage": "images/page4.jpg",
+                      "pageText": "Years passed, and life hit both of them hard. The world got harder as the fear of uncertainties of college life met them in most unfavorable manner. A worldwide pandemic occurred. Neither of them made it to their dream college. Both are quite entering another crisis in life.",
+                      "question": "During post-pandemic period, what was Mike’ favorite mode of travelling around in Tacurong?",
+                      "choices": [
+                              "Running",
+                              "Walking",
+                              "Biking",
+                              "Commute"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Shucks! Kilalang-kilala!",
+                      "wrongFeedback": "Nice try! XD biker era pa ako neto non haha",
+                      "revealImages": [
+                              "images/reveal4-a.jpg"
+                      ],
+                      "revealCaption": "Page 4 Memory",
+                      "answerExplanation": "Shucks! Kilalang-kilala!"
+              },
+              {
+                      "pageImage": "images/page5.jpg",
+                      "pageText": "Both of them were also hurting in love. Mike got rejected by Kimmy over and over again, so badly that he almost gave up on love. He prayed so hard for someone to save him from his loneliness, secretly hoping it would still be Kimmy. At the same time, Joy was also going through painful problems in her own relationship.",
+                      "question": "Life during college was truly hard. What was Joy and Mike first ever favorite place to relax and escape the stressful life during college?",
+                      "choices": [
+                              "Wet Park",
+                              "Tibanga Shore View",
+                              "Joy’s Boarding House",
+                              "A windy area somewhere behind Anahaw Amphitheatre"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun",
+                      "wrongFeedback": "XD meron pa tayo favorite spot tambayan noon haha… dun sa likod ng amphiteater",
+                      "revealImages": [
+                              "images/reveal5-a.jpg",
+                              "images/reveal5-b.jpg",
+                              "images/reveal5-c.jpg"
+                      ],
+                      "revealCaption": "Page 5 Memory",
+                      "answerExplanation": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun"
+              },
+              {
+                      "pageImage": "images/page6.jpg",
+                      "pageText": "Then came college—and fate brought Joy and Mike back together again. This time, they became classmates and even more of good friends. They went to classes together…",
+                      "question": "In a certain subject PED002, both Mike and Joy were groupmates and had to dance how many types of dances?",
+                      "choices": [
+                              "One dance",
+                              "Two dances",
+                              "Three dances",
+                              "Four dances"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance.",
+                      "wrongFeedback": "apat yon! namely, ballroom 1, ballroom 2, cariñosa, and pop dance. Wow! xD",
+                      "revealImages": [
+                              "images/reveal6-a.jpg",
+                              "images/reveal6-b.jpg",
+                              "images/reveal6-c.jpg",
+                              "images/reveal6-d.jpg",
+                              "images/reveal6-e.jpg",
+                              "images/reveal6-f.jpg",
+                              "images/reveal6-g.jpg",
+                              "images/reveal6-h.jpg",
+                              "images/reveal6-i.jpg",
+                              "images/reveal6-j.jpg",
+                              "images/reveal6-k.jpg",
+                              "images/reveal6-l.jpg",
+                              "images/reveal6-m.jpg"
+                      ],
+                      "revealCaption": "Page 6 Memory",
+                      "answerExplanation": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance."
+              },
+              {
+                      "pageImage": "images/page7.jpg",
+                      "pageText": "… ate with friends …",
+                      "question": "After afternoon PE Classes, where do Mike and Joy’s friend go to eat dinner?",
+                      "choices": [
+                              "Karenderia",
+                              "Mamapz",
+                              "McDonald’s",
+                              "Jollibee"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
+                      "wrongFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
+                      "revealImages": [
+                              "images/reveal7-a.jpg",
+                              "images/reveal7-b.jpg",
+                              "images/reveal7-c.jpg",
+                              "images/reveal7-d.jpg",
+                              "images/reveal7-e.jpg",
+                              "images/reveal7-f.jpg"
+                      ],
+                      "revealCaption": "Page 7 Memory",
+                      "answerExplanation": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN"
+              },
+              {
+                      "pageImage": "images/page8.jpg",
+                      "pageText": "traveled places…",
+                      "question": "Longest distance place where Joy and Mike already have jogged in Iligan.",
+                      "choices": [
+                              "Mandulog River",
+                              "Anahaw Amphitheatre",
+                              "Monte De Amore",
+                              "Bayug Island Beach (Mangrove Area)"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
+                      "wrongFeedback": "haha ok lng yan. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
+                      "revealImages": [
+                              "images/reveal8-a.jpg",
+                              "images/reveal8-b.jpg",
+                              "images/reveal8-c.jpg",
+                              "images/reveal8-d.jpg",
+                              "images/reveal8-e.jpg",
+                              "images/reveal8-f.jpg",
+                              "images/reveal8-g.jpg",
+                              "images/reveal8-h.jpg",
+                              "images/reveal8-i.jpg"
+                      ],
+                      "revealCaption": "Page 8 Memory",
+                      "answerExplanation": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)"
+              },
+              {
+                      "pageImage": "images/page9.jpg",
+                      "pageText": "laughed and enjoyed everything to like there was no tomorrow. For the first time in a long time, everything felt so easy, at peace, and so natural… it was as if they were meant to be soulmates.",
+                      "question": "Mike and Joy often pray together at Church. What the Name of that church?",
+                      "choices": [
+                              "Redemptorist Church - Our Mother of Perpetual Help",
+                              "Redemptorist Iligan – Sinodal Church",
+                              "St. Michael's Cathedral of Iligan City",
+                              "Cathedral of St. Michael the Archangel"
+                      ],
+                      "correctIndex": 0,
+                      "correctFeedback": "Miss ko to",
+                      "wrongFeedback": "nalito ka? xD",
+                      "revealImages": [
+                              "images/reveal9-a.jpg",
+                              "images/reveal9-b.jpg",
+                              "images/reveal9-c.jpg",
+                              "images/reveal9-d.jpg",
+                              "images/reveal9-e.jpg"
+                      ],
+                      "revealCaption": "Page 9 Memory",
+                      "answerExplanation": "Miss ko to"
+              },
+              {
+                      "pageImage": "images/page10.jpg",
+                      "pageText": "Until the rumors started. When Joy broke up with her boyfriend, people began whispering that Joy and Mike had been secretly cheating behind her boyfriend's back. When Mike heard about it, his heart broke. Wanting to protect Joy from the cruel judgment of other people, he made the hardest decision—he distanced himself and cut her off to stop the rumors. Joy was crushed, too.",
+                      "question": "What’s the first reason why both and Joy and Mike often go to Wet Park?",
+                      "choices": [
+                              "Engineering Graph Drawing",
+                              "Watch Alice and the Borderland",
+                              "Have Deep Talks",
+                              "Chemical Engineering Final Exam Tutor"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe",
+                      "wrongFeedback": "yes, nag ganyan man talaga tayu wetpark. Di lang guro ganyan yung first na ginawa naten haha",
+                      "revealImages": [
+                              "images/reveal10-a.jpg",
+                              "images/reveal10-b.jpg"
+                      ],
+                      "revealCaption": "Page 10 Memory",
+                      "answerExplanation": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe"
+              },
+              {
+                      "pageImage": "images/page11.jpg",
+                      "pageText": "For a long time, that wall stayed between them. Mike became trapped in his own fear and insecurity. He was so afraid of what people would say. Yet, even with that distance, their hearts never really left each other. Through good times and bad times, they actually fell deeply…",
+                      "revealImages": [
+                              "images/reveal11-a.jpg",
+                              "images/reveal11-b.jpg",
+                              "images/reveal11-c.jpg",
+                              "images/reveal11-d.jpg",
+                              "images/reveal11-e.jpg",
+                              "images/reveal11-f.jpg",
+                              "images/reveal11-g.jpg"
+                      ],
+                      "revealCaption": "Page 11 Memory",
+                      "answerExplanation": "Feel mo. Naglaki na kamay q?",
+                      "question": "Who has bigger hands?",
+                      "choices": [
+                              "Joy",
+                              "Mike",
+                              "Same"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Feel mo. Naglaki na kamay q?",
+                      "wrongFeedback": "WAO. Feel mo mas malaki kamay ko sau?"
+              },
+              {
+                      "pageImage": "images/page12.jpg",
+                      "pageText": "… and deeply…",
+                      "revealImages": [
+                              "images/reveal12-a.jpg",
+                              "images/reveal12-b.jpg",
+                              "images/reveal12-c.jpg",
+                              "images/reveal12-d.jpg",
+                              "images/reveal12-e.jpg",
+                              "images/reveal12-f.jpg",
+                              "images/reveal12-g.jpg",
+                              "images/reveal12-h.jpg",
+                              "images/reveal12-i.jpg",
+                              "images/reveal12-j.jpg",
+                              "images/reveal12-k.jpg",
+                              "images/reveal12-l.jpg",
+                              "images/reveal12-m.jpg",
+                              "images/reveal12-n.jpg",
+                              "images/reveal12-o.jpg",
+                              "images/reveal12-p.jpg",
+                              "images/reveal12-q.jpg",
+                              "images/reveal12-r.jpg",
+                              "images/reveal12-s.jpg",
+                              "images/reveal12-t.jpg",
+                              "images/reveal12-u.jpg",
+                              "images/reveal12-v.jpg",
+                              "images/reveal12-w.jpg",
+                              "images/reveal12-x.jpg",
+                              "images/reveal12-y.jpg",
+                              "images/reveal12-z.jpg"
+                      ],
+                      "revealCaption": "Page 12 Memory",
+                      "answerExplanation": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
+                      "question": "What was the name of the first waterfall Joy and Mike went to?",
+                      "choices": [
+                              "Tinago Falls",
+                              "Pampam Falls",
+                              "Longlib Falls",
+                              "Kalubihon Falls"
+                      ],
+                      "bonusQuestion": true,
+                      "correctIndex": 0,
+                      "correctFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
+                      "wrongFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA"
+              },
+              {
+                      "pageImage": "images/page13.jpg",
+                      "pageText": "… and even more deeply…",
+                      "question": "Mike and Joy had a date. They went to the cinema and then ate ice cream together! What was the movie they watched and what was that ice cream?",
+                      "choices": [
+                              "Weathering with You is 天気の子 (Tenki no Ko) and Selecta Supreme Pistachios & Cashews Ice Cream",
+                              "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta Supreme Pistachios & Cashews Ice Cream",
+                              "Weathering with You is 天気の子 (Tenki no Ko) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream",
+                              "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream"
+                      ],
+                      "correctIndex": 1,
+                      "correctFeedback": "Ang galing! xD",
+                      "wrongFeedback": "Wala na. Na bali bali niya na xD",
+                      "revealImages": [
+                              "images/reveal13-a.jpg",
+                              "images/reveal13-b.jpg",
+                              "images/reveal13-c.jpg",
+                              "images/reveal13-d.jpg",
+                              "images/reveal13-e.jpg",
+                              "images/reveal13-f.jpg",
+                              "images/reveal13-g.jpg",
+                              "images/reveal13-h.jpg",
+                              "images/reveal13-i.jpg",
+                              "images/reveal13-j.jpg",
+                              "images/reveal13-k.jpg",
+                              "images/reveal13-l.jpg",
+                              "images/reveal13-m.jpg"
+                      ],
+                      "revealCaption": "Page 13 Memory",
+                      "answerExplanation": "Ang galing! xD"
+              },
+              {
+                      "pageImage": "images/page14.jpg",
+                      "pageText": "… truly in love with each other.",
+                      "question": "Mike and Joy love to go to concerts. What was the band/artist involved on their first concert they got to see when they alone together?",
+                      "choices": [
+                              "Juan Karlos",
+                              "The Juans",
+                              "Kitchie Nadal",
+                              "Parokya ni Edgar, Skusta Klee, Flow-G"
+                      ],
+                      "correctIndex": 1,
+                      "correctFeedback": "Yes! The Juans!",
+                      "wrongFeedback": "XD.. If juan karlos pinili mo, enggk. Concerts na tayo lang ang nandun! The Juans ata yon…",
+                      "revealImages": [
+                              "images/reveal14-a.jpg",
+                              "images/reveal14-b.jpg",
+                              "images/reveal14-c.jpg",
+                              "images/reveal14-d.jpg",
+                              "images/reveal14-e.jpg",
+                              "images/reveal14-f.jpg",
+                              "images/reveal14-g.jpg",
+                              "images/reveal14-h.jpg",
+                              "images/reveal14-i.jpg",
+                              "images/reveal14-j.jpg",
+                              "images/reveal14-k.jpg",
+                              "images/reveal14-l.jpg",
+                              "images/reveal14-m.jpg",
+                              "images/reveal14-n.jpg",
+                              "images/reveal14-o.jpg",
+                              "images/reveal14-p.jpg",
+                              "images/reveal14-q.jpg",
+                              "images/reveal14-r.jpg",
+                              "images/reveal14-s.jpg",
+                              "images/reveal14-t.jpg"
+                      ],
+                      "revealCaption": "Page 14 Memory",
+                      "answerExplanation": "Yes! The Juans!"
+              },
+              {
+                      "pageImage": "images/page15.jpg",
+                      "pageText": "Still, Mike was too scared to put a label on them. He would buy her gifts, then wishes for her not to show them to their friends. He would give her flowers, only to tell her to hide them instead of flexing them. He loved her so much, yet he was terrified of commitment because of his insecurity of judgement. He kept hiding his feelings, pretending to be okay, waiting for a \"right time\" that never came.",
+                      "question": "Mike gave Joy two sets of bouquets The first one was for graduation, the second one was for?",
+                      "choices": [
+                              "Nothing in particular - Just random occasion",
+                              "A gift before Joy leaves Iligan",
+                              "A congratulatory gift for the Iphone 17 fully paid",
+                              "A congratulatory gift for passing the Board Exam"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
+                      "wrongFeedback": "haha dele pod oi. sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
+                      "revealImages": [
+                              "images/reveal15-a.jpg",
+                              "images/reveal15-b.jpg"
+                      ],
+                      "revealCaption": "Page 15 Memory",
+                      "answerExplanation": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha."
+              },
+              {
+                      "pageImage": "images/page16.jpg",
+                      "pageText": "Day after day, Joy waited in the dark, hoping Mike would finally be brave enough to claim her. Until one day, she got tired of waiting. Heartbroken and exhausted, Joy let go and moved on. Years later, like a lifetime waiting for them slowly fading away, Mike was left all alone with his regrets—realizing too late that his silence cost him the love of his life."
+              }
       ],
 
       scoreFeedback: {
@@ -2116,6 +2581,8 @@
     // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
+      const coverImg = document.getElementById("book-cover-img");
+      if (coverImg && STORY_CONFIG.bookCoverImage) coverImg.src = STORY_CONFIG.bookCoverImage;
       const summaryPdfBtn = document.getElementById("show-summary-pdf-btn");
       if (summaryPdfBtn && STORY_CONFIG.githubSummaryPdfUrl) {
         summaryPdfBtn.href = STORY_CONFIG.githubSummaryPdfUrl;
@@ -2218,6 +2685,8 @@
     const rouletteCenterIcon = document.getElementById("roulette-center-icon");
     const rouletteBookLabel = document.getElementById("roulette-book-label");
     const claimBookGiftBtn = document.getElementById("claim-book-gift-btn");
+    const spinRouletteBtn = document.getElementById("spin-roulette-btn");
+    spinRouletteBtn.addEventListener("click", () => { spinRouletteBtn.disabled = true; runGiftRouletteSpin(); });
     let rouletteSpinDeg = 0;
     let isSpinningRoulette = false;
     let bookGiftRevealed = false;
@@ -2255,6 +2724,7 @@
         rouletteCenterIcon.textContent = "❓";
         rouletteStatusText.innerHTML =
           "<strong>The arrow landed on a MYSTERY GIFT!</strong> Solve the scrambled word clue next to reveal what it is!";
+        spinRouletteBtn.style.display = "none";
         claimBookGiftBtn.style.display = "inline-flex";
         spawnClickBurst(window.innerWidth / 2, window.innerHeight / 2, ["❓", "🎄", "✨", "🎁"]);
       }, 3150);
@@ -2342,8 +2812,12 @@
       }
       spawnClickBurst(e.clientX, e.clientY, ["🎁", "🎄", "✨", "❤️", "❄️"]);
       document.getElementById("story-main-title").textContent = STORY_CONFIG.storyTitle;
+      resetRouletteMysteryState();
+      claimBookGiftBtn.style.display = "none";
+      spinRouletteBtn.disabled = false;
+      spinRouletteBtn.style.display = "inline-flex";
+      rouletteStatusText.textContent = "Tap Spin the Wheel to see what surprise gift fate picks for you!";
       showScreen("roulette");
-      runGiftRouletteSpin();
     });
 
     claimBookGiftBtn.addEventListener("click", () => {
@@ -2368,6 +2842,12 @@
         `Page ${index + 1} of ${STORY_CONFIG.pages.length}`;
       document.getElementById("story-page-img").src = page.pageImage;
       document.getElementById("story-page-text").textContent = page.pageText;
+      const doneBtn = document.getElementById("done-reading-btn");
+      if (!page.question || !Array.isArray(page.choices) || page.choices.length === 0) {
+        doneBtn.textContent = index === STORY_CONFIG.pages.length - 1 ? "Finish Story & See Score →" : "Next Page →";
+      } else {
+        doneBtn.textContent = "Done Reading →";
+      }
       storyScreen.classList.add("active");
       renderVisitedPagesBar();
       triggerNotebookWobble();
@@ -2394,13 +2874,19 @@
     }
 
     document.getElementById("done-reading-btn").addEventListener("click", () => {
+      const page = STORY_CONFIG.pages[currentPageIndex];
+
+      // Pages without an interactable question (e.g. Page 16) proceed straight ahead
+      if (!page.question || !Array.isArray(page.choices) || page.choices.length === 0) {
+        advanceFromStoryPage();
+        return;
+      }
+
       // Do not repeat Q&A or background image stacking if this page was already completed once
       if (completedPages.has(currentPageIndex)) {
         advanceFromStoryPage();
         return;
       }
-
-      const page = STORY_CONFIG.pages[currentPageIndex];
       questionView.style.display = "block";
       revealView.style.display = "none";
 
@@ -2419,21 +2905,77 @@
       triviaModal.classList.add("open");
     });
 
-    // Step 3: Handle answer -> Reveal image + explanation + Stack image in background
+    function getPageRevealMedia(page, pageIndex) {
+      const rawImages = Array.isArray(page.revealImages) && page.revealImages.length > 0
+        ? page.revealImages
+        : (page.revealImage ? [page.revealImage] : []);
+
+      return rawImages.map((item, idx) => {
+        if (typeof item === "string") {
+          const customCap = Array.isArray(page.revealCaptions) ? page.revealCaptions[idx] : null;
+          const fallbackCap = rawImages.length > 1
+            ? `${page.revealCaption || `Page ${pageIndex + 1}`} (${idx + 1}/${rawImages.length})`
+            : (page.revealCaption || `Page ${pageIndex + 1}`);
+          return { src: item, caption: customCap || fallbackCap };
+        }
+        return {
+          src: item.src,
+          caption: item.caption || `${page.revealCaption || `Page ${pageIndex + 1}`} (${idx + 1})`
+        };
+      }).filter((m) => Boolean(m.src));
+    }
+
+    // Step 3: Handle answer -> Reveal 1 or more memory images + explanation + Stack all in background
     function handleAnswerSelection(selectedIndex) {
       if (completedPages.has(currentPageIndex)) return;
       completedPages.add(currentPageIndex);
 
       const page = STORY_CONFIG.pages[currentPageIndex];
-      const isCorrect = selectedIndex === page.correctIndex;
+      const isCorrect = page.bonusQuestion ? true : (selectedIndex === page.correctIndex);
       if (isCorrect) score++;
 
       const badge = document.getElementById("reveal-status-badge");
-      badge.textContent = isCorrect ? "✓ Spot on!" : "✗ Not quite!";
+      const correctChoiceText = (Array.isArray(page.choices) && typeof page.correctIndex === "number")
+        ? page.choices[page.correctIndex]
+        : "";
+      if (isCorrect) {
+        badge.textContent = "✓ Spot on!";
+      } else {
+        badge.textContent = correctChoiceText
+          ? `✗ Not quite! — Correct answer: ${correctChoiceText}`
+          : "✗ Not quite!";
+      }
       badge.className = "reveal-badge " + (isCorrect ? "correct" : "wrong");
 
-      document.getElementById("reveal-image").src = page.revealImage;
-      document.getElementById("reveal-answer-text").textContent = page.answerExplanation;
+      const feedbackText = isCorrect
+        ? (page.correctFeedback || page.answerExplanation)
+        : (page.wrongFeedback || page.answerExplanation);
+
+      const mediaList = getPageRevealMedia(page, currentPageIndex);
+      const gallery = document.getElementById("reveal-gallery");
+      gallery.innerHTML = "";
+      gallery.classList.toggle("single-photo", mediaList.length <= 1);
+
+      mediaList.forEach((media) => {
+        const box = document.createElement("div");
+        box.className = "reveal-img-box";
+
+        const img = document.createElement("img");
+        img.src = media.src;
+        img.alt = media.caption;
+        box.appendChild(img);
+
+        if (mediaList.length > 1 && media.caption) {
+          const cap = document.createElement("div");
+          cap.className = "reveal-img-caption";
+          cap.textContent = media.caption;
+          box.appendChild(cap);
+        }
+
+        gallery.appendChild(box);
+      });
+
+      document.getElementById("reveal-answer-text").textContent = feedbackText;
 
       const nextBtn = document.getElementById("next-page-btn");
       if (currentPageIndex === STORY_CONFIG.pages.length - 1) {
@@ -2445,32 +2987,100 @@
       questionView.style.display = "none";
       revealView.style.display = "block";
 
-      addImageToBackgroundStack(page.revealImage, page.revealCaption || `Page ${currentPageIndex + 1}`);
+      mediaList.forEach((media) => {
+        addImageToBackgroundStack(media.src, media.caption, currentPageIndex);
+      });
     }
 
-    function addImageToBackgroundStack(imgSrc, caption) {
+    const SPREAD_ZONES = [
+      { left: 3,  top: 7,  rot: -10 },
+      { left: 19, top: 6,  rot: 7 },
+      { left: 73, top: 7,  rot: 9 },
+      { left: 86, top: 10, rot: -8 },
+      { left: 2,  top: 32, rot: -6 },
+      { left: 87, top: 34, rot: 6 },
+      { left: 4,  top: 58, rot: 8 },
+      { left: 85, top: 59, rot: -9 },
+      { left: 3,  top: 78, rot: -7 },
+      { left: 21, top: 80, rot: 6 },
+      { left: 71, top: 79, rot: -6 },
+      { left: 86, top: 77, rot: 10 },
+      { left: 12, top: 20, rot: 5 },
+      { left: 79, top: 21, rot: -5 },
+      { left: 11, top: 47, rot: -4 },
+      { left: 81, top: 48, rot: 5 },
+      { left: 13, top: 69, rot: 4 },
+      { left: 78, top: 68, rot: -4 }
+    ];
+
+    function reflowBackgroundStackSpread() {
+      const cards = Array.from(backgroundStack.querySelectorAll(".stacked-photo"));
+      const total = cards.length;
+      if (total === 0) return;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cardW = cards[0].offsetWidth || Math.min(250, vw * 0.22);
+      const cardH = cards[0].offsetHeight || Math.round(cardW * 0.85);
+
+      const maxLeftPx = Math.max(8, vw - cardW - 14);
+      const maxTopPx = Math.max(48, vh - cardH - 14);
+
+      cards.forEach((card, idx) => {
+        const zone = SPREAD_ZONES[idx % SPREAD_ZONES.length];
+        const cycle = Math.floor(idx / SPREAD_ZONES.length);
+
+        // Golden-angle jitter so repeated cycles fan out instead of stacking identically
+        const angle = idx * 2.39996;
+        const radius = cycle === 0 ? 0 : Math.min(46, cycle * 16);
+        const jitterX = Math.cos(angle) * radius;
+        const jitterY = Math.sin(angle) * radius;
+
+        let leftPx = (zone.left / 100) * vw + jitterX;
+        let topPx = (zone.top / 100) * vh + jitterY;
+
+        // Keep cards pushed gently toward outer margins on wide screens so the center notebook stays readable
+        if (vw > 920) {
+          const centerStart = vw * 0.27;
+          const centerEnd = vw * 0.73 - cardW;
+          if (leftPx > centerStart && leftPx < centerEnd) {
+            leftPx = (leftPx < vw * 0.5) ? centerStart - cardW * 0.45 : centerEnd + cardW * 0.45;
+          }
+        }
+
+        leftPx = Math.max(8, Math.min(maxLeftPx, leftPx));
+        topPx = Math.max(46, Math.min(maxTopPx, topPx));
+
+        const rot = zone.rot + ((cycle % 2 === 0 ? 1 : -1) * Math.min(8, cycle * 3));
+        card.dataset.baseRot = String(rot);
+
+        card.style.left = `${Math.round(leftPx)}px`;
+        card.style.top = `${Math.round(topPx)}px`;
+        card.style.right = "auto";
+        card.style.bottom = "auto";
+        card.style.zIndex = String((idx % 12) + 1);
+
+        if (!card.classList.contains("center-arranged")) {
+          card.style.opacity = "0.92";
+          card.style.transform = `scale(1) rotate(${rot}deg)`;
+        }
+      });
+    }
+
+    const pagePhotoGroups = new Map();
+    let maximizedPageKey = null;
+
+    function addImageToBackgroundStack(imgSrc, caption, pageIndex = currentPageIndex) {
+      const pageKey = Number(pageIndex);
+      if (!pagePhotoGroups.has(pageKey)) {
+        pagePhotoGroups.set(pageKey, []);
+      }
+      pagePhotoGroups.get(pageKey).push({ src: imgSrc, caption });
+
       const card = document.createElement("div");
       card.className = "stacked-photo";
-
-      const cornerSpots = [
-        { top: "7%", left: "4%", rot: -11 },
-        { top: "9%", right: "5%", rot: 9 },
-        { bottom: "8%", left: "5%", rot: 8 },
-        { bottom: "9%", right: "4%", rot: -10 },
-        { top: "38%", left: "2%", rot: -6 },
-        { top: "40%", right: "2%", rot: 7 }
-      ];
-
-      const spot = cornerSpots[stackedPhotoCount % cornerSpots.length];
-      const offsetJitter = Math.floor(stackedPhotoCount / cornerSpots.length) * 14;
-
-      if (spot.top) card.style.top = `calc(${spot.top} + ${offsetJitter}px)`;
-      if (spot.bottom) card.style.bottom = `calc(${spot.bottom} + ${offsetJitter}px)`;
-      if (spot.left) card.style.left = `calc(${spot.left} + ${offsetJitter}px)`;
-      if (spot.right) card.style.right = `calc(${spot.right} + ${offsetJitter}px)`;
-
-      card.style.zIndex = stackedPhotoCount + 1;
-      card.style.transform = `scale(0.5) rotate(${spot.rot * 2}deg)`;
+      card.style.opacity = "0";
+      card.style.transform = "scale(0.6) rotate(-12deg)";
 
       const img = document.createElement("img");
       img.src = imgSrc;
@@ -2485,13 +3095,21 @@
       backgroundStack.appendChild(card);
 
       requestAnimationFrame(() => {
-        card.style.opacity = "0.94";
-        card.style.transform = `scale(1) rotate(${spot.rot}deg)`;
+        reflowBackgroundStackSpread();
       });
 
       stackedPhotoCount++;
       updateMinimizeButtonVisibility();
+      if (document.body.classList.contains("viewing-bg-pics")) {
+        renderGroupedPagePhotos();
+      }
     }
+
+    window.addEventListener("resize", () => {
+      if (!document.body.classList.contains("viewing-bg-pics")) {
+        reflowBackgroundStackSpread();
+      }
+    });
 
     // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
@@ -2606,54 +3224,93 @@
       }
     }
 
-    function arrangeBackgroundPhotosInCenter() {
-      const cards = Array.from(backgroundStack.querySelectorAll(".stacked-photo"));
-      const total = cards.length;
-      if (total === 0) return;
+    const bgGroupsGrid = document.getElementById("bg-groups-grid");
+    const minimizeAllPagesBtn = document.getElementById("minimize-all-pages-btn");
 
-      const cols = Math.min(total, 3);
-      const rows = Math.ceil(total / cols);
+    function renderGroupedPagePhotos() {
+      if (!bgGroupsGrid) return;
+      bgGroupsGrid.innerHTML = "";
 
-      cards.forEach((card, idx) => {
-        const r = Math.floor(idx / cols);
-        const c = idx % cols;
-        const rowCount = (r === rows - 1) ? (total - r * cols) : cols;
+      const sortedPages = Array.from(pagePhotoGroups.keys()).sort((a, b) => a - b);
+      if (sortedPages.length === 0) {
+        bgGroupsGrid.innerHTML = '<div style="color:#fffdf9; font-size:1.15rem;">No memory photos unlocked yet.</div>';
+        return;
+      }
 
-        const spreadX = Math.min(26, 56 / Math.max(rowCount, 1));
-        const offsetCol = c - (rowCount - 1) / 2;
-        const centerLeftPct = 50 + offsetCol * spreadX;
+      sortedPages.forEach((pageKey) => {
+        const photos = pagePhotoGroups.get(pageKey) || [];
+        const isMax = maximizedPageKey === pageKey;
 
-        const spreadY = Math.min(22, 42 / Math.max(rows, 1));
-        const offsetRow = r - (rows - 1) / 2;
-        const centerTopPct = 50 + offsetRow * spreadY;
+        const groupCard = document.createElement("div");
+        groupCard.className = "bg-page-group-card" + (isMax ? " maximized" : "");
 
-        const rotDeg = ((idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2));
-        card.style.setProperty("--center-left", `${centerLeftPct}%`);
-        card.style.setProperty("--center-top", `${centerTopPct}%`);
-        card.style.setProperty("--center-rot", `${rotDeg}deg`);
-        card.classList.add("center-arranged");
+        const topRow = document.createElement("div");
+        topRow.className = "bg-page-group-top";
+
+        const titleWrap = document.createElement("div");
+        const titleEl = document.createElement("div");
+        titleEl.className = "bg-page-group-title";
+        titleEl.textContent = `Page ${pageKey + 1}`;
+        const metaEl = document.createElement("div");
+        metaEl.className = "bg-page-group-meta";
+        metaEl.textContent = `${photos.length} photo${photos.length === 1 ? "" : "s"} • ${isMax ? "Maximized" : "Minimized"}`;
+        titleWrap.appendChild(titleEl);
+        titleWrap.appendChild(metaEl);
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "bg-page-toggle-btn";
+        toggleBtn.textContent = isMax ? "Minimize" : "Maximize";
+        toggleBtn.addEventListener("click", () => {
+          maximizedPageKey = isMax ? null : pageKey;
+          renderGroupedPagePhotos();
+        });
+
+        topRow.appendChild(titleWrap);
+        topRow.appendChild(toggleBtn);
+        groupCard.appendChild(topRow);
+
+        const photosGrid = document.createElement("div");
+        photosGrid.className = "bg-page-photos-grid";
+        photos.forEach((item) => {
+          const tile = document.createElement("div");
+          tile.className = "bg-group-photo-tile";
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.caption;
+          const cap = document.createElement("div");
+          cap.className = "bg-group-photo-caption";
+          cap.textContent = item.caption;
+          tile.appendChild(img);
+          tile.appendChild(cap);
+          photosGrid.appendChild(tile);
+        });
+        groupCard.appendChild(photosGrid);
+
+        bgGroupsGrid.appendChild(groupCard);
       });
     }
 
-    function restoreBackgroundPhotosToCorners() {
-      const cards = Array.from(backgroundStack.querySelectorAll(".stacked-photo"));
-      cards.forEach((card) => {
-        card.classList.remove("center-arranged");
+    if (minimizeAllPagesBtn) {
+      minimizeAllPagesBtn.addEventListener("click", () => {
+        maximizedPageKey = null;
+        renderGroupedPagePhotos();
       });
     }
 
     function setNotebookMinimized(minimized) {
       isNotebookMinimized = minimized;
       if (isNotebookMinimized) {
+        maximizedPageKey = null; // Minimize all pages by default
         notebookCard.classList.add("minimized");
         document.body.classList.add("viewing-bg-pics");
-        arrangeBackgroundPhotosInCenter();
+        renderGroupedPagePhotos();
         minimizeBtnIcon.textContent = "📖";
         minimizeBtnLabel.textContent = "Back to Story";
       } else {
+        maximizedPageKey = null;
         notebookCard.classList.remove("minimized");
         document.body.classList.remove("viewing-bg-pics");
-        restoreBackgroundPhotosToCorners();
         minimizeBtnIcon.textContent = "🖼️";
         minimizeBtnLabel.textContent = "View Background Pics";
       }
