@@ -277,6 +277,7 @@
       }
     }
 
+
     /* =========================================================
        MINIMIZE NOTEBOOK TO VIEW BACKGROUND PICS
        ========================================================= */
@@ -505,6 +506,126 @@
       transform: translateY(-2px);
     }
 
+    .summary-browser-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #d9b8a7;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(124, 63, 41, 0.12);
+      animation: springPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .summary-browser-panel.open {
+      display: block;
+    }
+
+    .summary-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #d9b8a7;
+      flex-wrap: wrap;
+    }
+
+    .summary-page-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .summary-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #9e5a40;
+      background: #fff;
+      color: #7c3f29;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .summary-pill.active {
+      background: #9e5a40;
+      color: #fff;
+    }
+
+    .summary-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-thumb-box {
+      background: #fffdf9;
+      border: 1.5px solid #e3c8b8;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .summary-thumb-box img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #faf6f2;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .summary-thumb-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7c3f29;
+    }
+
+    .summary-text-block {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #3a2c27;
+      background: #fff9f4;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 3.5px solid #9e5a40;
+    }
+
+    .summary-arrow-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .summary-step-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #9e5a40;
+      background: #fff;
+      color: #7c3f29;
+      cursor: pointer;
+    }
+
+    .summary-step-btn:hover {
+      background: #fff2e6;
+    }
+
     /* =========================================================
        NOTEBOOK PAPER CONTAINER
        ========================================================= */
@@ -527,6 +648,7 @@
       justify-content: center;
       transition: background 0.8s ease, box-shadow 0.8s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
 
     /* =========================================================
        SMOOTH FADE TRANSITION WHEN CHANGING PAGES & SCREENS
@@ -556,6 +678,119 @@
       text-align: center;
       padding: 6px 4px;
     }
+
+    .wimpy-book-jacket {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(155deg, #e63946 0%, #c92a35 62%, #a81d27 100%);
+      border: 3.5px solid #1e2022;
+      border-radius: 6px 16px 16px 6px;
+      box-shadow:
+        inset 14px 0 0 rgba(0, 0, 0, 0.18),
+        inset 17px 0 0 rgba(255, 255, 255, 0.22),
+        8px 10px 0px #1e2022,
+        0 18px 34px rgba(0, 0, 0, 0.35);
+      padding: 24px 22px 22px 32px;
+      margin: 4px auto 20px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wimpy-book-jacket:hover {
+      transform: rotate(-1.2deg) scale(1.02);
+    }
+
+    .wimpy-cover-sticker {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      background: #ffca3a;
+      color: #1e2022;
+      border: 2.5px solid #1e2022;
+      box-shadow: 3px 3px 0px #1e2022;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      transform: rotate(9deg);
+    }
+
+    .wimpy-title-plaque {
+      background: #fffdf9;
+      border: 3px solid #1e2022;
+      box-shadow: 4px 4px 0px #1e2022;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      transform: rotate(-1deg);
+    }
+
+    .wimpy-title-top {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #1e2022;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .wimpy-title-big {
+      font-family: 'Indie Flower', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #c92a35;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .wimpy-subtitle-banner {
+      display: inline-block;
+      background: #ffeb99;
+      border: 2px solid #1e2022;
+      box-shadow: 2px 2px 0px #1e2022;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #1e2022;
+      margin-bottom: 14px;
+    }
+
+    .wimpy-doodle-panel {
+      background: #fdfbf7;
+      background-image: repeating-linear-gradient(#fdfbf7 0px, #fdfbf7 21px, #d4e4f7 22px);
+      border: 3px solid #1e2022;
+      box-shadow: 4px 4px 0px #1e2022;
+      border-radius: 8px;
+      padding: 12px 10px 10px;
+      margin-bottom: 12px;
+    }
+
+    .wimpy-doodle-svg {
+      width: 155px;
+      height: 138px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .wimpy-doodle-caption {
+      font-family: 'Indie Flower', cursive;
+      font-size: 0.98rem;
+      color: #1e2022;
+      margin-top: 4px;
+    }
+
+    .wimpy-author-strip {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.05rem;
+      color: #fffdf9;
+      text-shadow: 1.5px 1.5px 0px #1e2022;
+      letter-spacing: 0.5px;
+    }
+
 
     /* Warm, heartfelt theme shift for Step 7 & 8 */
     .notebook-wrapper.heartfelt-mode {
@@ -888,6 +1123,10 @@
     }
 
     /* =========================================================
+       STEP 2: STORY PAGE VIEW
+       ========================================================= */
+
+    /* =========================================================
        VISITED PAGES QUICK-JUMP BAR
        ========================================================= */
     .visited-pages-bar {
@@ -956,6 +1195,33 @@
       padding: 2px 12px;
       border-radius: 14px;
       font-size: 1.05rem;
+    }
+
+    .story-image-frame {
+      width: 100%;
+      background: #fff;
+      border: var(--border-sketch);
+      box-shadow: var(--shadow-sketch);
+      padding: 8px;
+      margin-bottom: 18px;
+      border-radius: 4px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    .story-image-frame:hover {
+      transform: rotate(-0.6deg) scale(1.01);
+    }
+
+    .story-image-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      background: #faf6f2;
+      border-radius: 2px;
     }
 
     .story-caption {
@@ -1123,11 +1389,6 @@
       animation: springPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes springPopIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
     .reveal-badge {
       display: inline-block;
       padding: 4px 14px;
@@ -1170,8 +1431,6 @@
       background: #fff;
       margin-bottom: 0;
       box-shadow: 3px 3px 0px var(--ink-black);
-      display: flex;
-      flex-direction: column;
     }
 
     .reveal-img-box img {
@@ -1431,7 +1690,7 @@
       height: 100%;
       border: 0;
     }
-
+  
     /* Uniform image scaling across book cover, story pages, reveals & background stack */
     .book-cover-frame {
       width: 100%;
@@ -1468,10 +1727,6 @@
       overflow: hidden;
     }
 
-    .story-image-frame:hover {
-      transform: rotate(-0.6deg) scale(1.01);
-    }
-
     .story-image-frame img {
       width: 100%;
       height: auto;
@@ -1483,6 +1738,23 @@
       border-radius: 2px;
     }
 
+    .reveal-img-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reveal-img-box img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: center;
+      background: #faf6f2;
+      border-radius: 4px;
+      display: block;
+    }
+
+  
     /* =========================================================
        FULLSCREEN IMAGE LIGHTBOX POP-UP
        ========================================================= */
@@ -1571,6 +1843,8 @@
     .clickable-preview-img:hover {
       transform: scale(1.02);
     }
+
+
   </style>
 </head>
 <body>
@@ -1645,7 +1919,7 @@
         <p class="scramble-game-sub">Tap the scrambled letters in order to spell the secret gift!</p>
 
         <div class="scramble-clue-card" id="scramble-clue-text">
-          💡 <strong>Clue:</strong> Something with ruled pages where stories & secrets are kept—unscramble it to reveal the mystery gift!
+          💡 <strong>Clue:</strong> Something with ruled pages where stories &amp; secrets are kept—unscramble it to reveal the mystery gift!
         </div>
 
         <div class="scramble-slots-row" id="scramble-slots-row" aria-label="Answer letter slots"></div>
@@ -1685,7 +1959,7 @@
 
         <div class="actions-row" style="justify-content: center;">
           <button class="btn btn-primary" id="spin-roulette-btn">🎡 Spin the Wheel</button>
-          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Continue to Clue Game →</button>
+          <button class="btn btn-primary" id="claim-book-gift-btn" style="display:none;">Continue to Clue Game &rarr;</button>
         </div>
       </div>
     </section>
@@ -1696,7 +1970,7 @@
         <div class="book-cover-frame">
           <img id="book-cover-img" class="clickable-preview-img" src="images/cover.jpg" alt="Diary of a Wimpy Kid Cover" title="Click to view full screen" />
         </div>
-        <button class="btn btn-primary" id="open-book-cover-btn">Open Book →</button>
+        <button class="btn btn-primary" id="open-book-cover-btn">Open Book &rarr;</button>
       </div>
     </section>
 
@@ -1720,7 +1994,7 @@
       <p class="story-caption" id="story-page-text"></p>
 
       <div class="actions-row">
-        <button class="btn btn-primary" id="done-reading-btn">Done Reading →</button>
+        <button class="btn btn-primary" id="done-reading-btn">Done Reading &rarr;</button>
       </div>
     </section>
 
@@ -1770,6 +2044,7 @@
           <button class="btn btn-heartfelt" id="open-video-btn">▶ Watch Short Message</button>
           <a class="btn btn-summary-outline" id="show-summary-pdf-btn" href="summary/christmas-gift-summary.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">📖 Read Story Again</a>
         </div>
+
       </div>
     </section>
 
@@ -1790,7 +2065,7 @@
         <div class="reveal-gallery single-photo" id="reveal-gallery"></div>
         <div class="reveal-explanation" id="reveal-answer-text"></div>
         <div class="actions-row">
-          <button class="btn btn-primary" id="next-page-btn">Continue →</button>
+          <button class="btn btn-primary" id="next-page-btn">Continue &rarr;</button>
         </div>
       </div>
     </div>
@@ -1798,7 +2073,7 @@
 
   <!-- FULLSCREEN IMAGE LIGHTBOX POP-UP -->
   <div class="image-lightbox-overlay" id="image-lightbox-modal" role="dialog" aria-modal="true" aria-label="Full screen picture viewer">
-    <button type="button" class="image-lightbox-close" id="close-lightbox-btn" aria-label="Close full screen picture">×</button>
+    <button type="button" class="image-lightbox-close" id="close-lightbox-btn" aria-label="Close full screen picture">&times;</button>
     <div class="image-lightbox-card">
       <img id="lightbox-img" src="" alt="" />
       <div class="image-lightbox-caption" id="lightbox-caption"></div>
@@ -1810,7 +2085,7 @@
     <div class="video-modal-card">
       <div class="video-header">
         <span>A Message For You</span>
-        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">×</button>
+        <button class="close-video-btn" id="close-video-btn" aria-label="Close video">&times;</button>
       </div>
       <div class="video-aspect">
         <iframe
@@ -1831,267 +2106,416 @@
     const STORY_CONFIG = {
       storyTitle: "Diary of a Wimpy Kid: Our Chapter",
       bookCoverImage: "images/cover.jpg",
+
+      // TWO LOOPING SONGS IN /music DIRECTORY:
+      // 1) Default song from start:
       song1Url: "music/song1.mp3",
+
+      // 2) Second song that starts AFTER a specific page is finished:
+      // Example: switchAfterPageNumber = 2 means once Page 2 is finished (moving to Page 3), song2.mp3 starts!
       switchAfterPageNumber: 9,
       song2Url: "music/song2.mp3",
-      backgroundSongVolume: 0.4,
-      songFadeDurationMs: 1800,
+
+      backgroundSongVolume: 0.4, // 0.0 to 1.0
+      songFadeDurationMs: 1800, // Smooth fade-out & fade-in duration when switching songs
+
+      // DELAY BEFORE STEP 7 (in milliseconds — 5000ms = 5 seconds):
       step7TransitionDelayMs: 5000,
-      youtubeVideoId: "3uSGL6PtR9E",
+
+      // FINAL MESSAGE UNLISTED YOUTUBE VIDEO ID (Step 8):
+      youtubeVideoId: "opzWxSnknek",
       githubSummaryPdfUrl: "summary/christmas-gift-summary.pdf",
 
+      // STORY PAGES:
       pages: [
-        {
-          "pageImage": "images/page1.jpg",
-          "pageText": "A long time ago, in elementary school, Joy and Mike saw each other for the very first time. Well, not really \"met.\" They just saw each other from far away during a school event. They were total strangers. Different schools, different neighborhoods, different worlds.",
-          "question": "What school event did the two usually met?",
-          "choices": ["CTAA Meet", "DSPC", "MTAP Math Challenge", "An Interschool Program"],
-          "correctIndex": 2,
-          "correctFeedback": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD",
-          "wrongFeedback": "Hmm. Really? xD. Akala ko MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot. Pero baka mali ako…",
-          "revealImages": ["images/reveal1-a.jpg"],
-          "revealCaption": "Page 1 Memory",
-          "answerExplanation": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD"
-        },
-        {
-          "pageImage": "images/page2.jpg",
-          "pageText": "Then, fate started bringing them closer, little by little. They both passed a scholarship and ended up in the same high school. On enrollment day, they saw each other again. At first, they barely talked. Soon, they became good friends—the kind who would randomly call each other's names across the road and sometimes ride home together to their hometown.",
-          "question": "What school event did the two first saw each once together again when they got to highschool.",
-          "choices": [
-            "First Day of Class - we were classmates under Section Diamond!",
-            "At dormitory, the night before first day of school",
-            "Somewhere in campus during first day programs",
-            "Enrollment Day"
-          ],
-          "correctIndex": 3,
-          "correctFeedback": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
-          "wrongFeedback": "Ohh.. ala lang. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
-          "revealImages": [
-            "images/reveal2-a.jpg", "images/reveal2-b.jpg", "images/reveal2-c.jpg",
-            "images/reveal2-d.jpg", "images/reveal2-e.jpg", "images/reveal2-f.jpg", "images/reveal2-g.jpg"
-          ],
-          "revealCaption": "Page 2 Memory",
-          "answerExplanation": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?"
-        },
-        {
-          "pageImage": "images/page3.jpg",
-          "pageText": "Back then, Mike had a big crush on Kimmy, his childhood friend since elementary. In high school, Kimmy and Joy became close friends. And honestly? At first, Mike only got close to Joy so he could get closer to Kimmy. Meanwhile, Joy had her own life, met a suitor, and eventually got a boyfriend.",
-          "question": "Who made the first chat?",
-          "choices": ["Mike", "Joy"],
-          "correctIndex": 0,
-          "correctFeedback": "Ang gAling!",
-          "wrongFeedback": "Ba deay?",
-          "revealImages": ["images/reveal3-a.jpg"],
-          "revealCaption": "Page 3 Memory",
-          "answerExplanation": "Ang gAling!"
-        },
-        {
-          "pageImage": "images/page4.jpg",
-          "pageText": "Years passed, and life hit both of them hard. The world got harder as the fear of uncertainties of college life met them in most unfavorable manner. A worldwide pandemic occurred. Neither of them made it to their dream college. Both are quite entering another crisis in life.",
-          "question": "During post-pandemic period, what was Mike’ favorite mode of travelling around in Tacurong?",
-          "choices": ["Running", "Walking", "Biking", "Commute"],
-          "correctIndex": 2,
-          "correctFeedback": "Shucks! Kilalang-kilala!",
-          "wrongFeedback": "Nice try! XD biker era pa ako neto non haha",
-          "revealImages": ["images/reveal4-a.jpg"],
-          "revealCaption": "Page 4 Memory",
-          "answerExplanation": "Shucks! Kilalang-kilala!"
-        },
-        {
-          "pageImage": "images/page5.jpg",
-          "pageText": "Both of them were also hurting in love. Mike got rejected by Kimmy over and over again, so badly that he almost gave up on love. He prayed so hard for someone to save him from his loneliness, secretly hoping it would still be Kimmy. At the same time, Joy was also going through painful problems in her own relationship.",
-          "question": "Life during college was truly hard. What was Joy and Mike first ever favorite place to relax and escape the stressful life during college?",
-          "choices": [
-            "Wet Park",
-            "Tibanga Shore View",
-            "Joy’s Boarding House",
-            "A windy area somewhere behind Anahaw Amphitheatre"
-          ],
-          "correctIndex": 3,
-          "correctFeedback": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun",
-          "wrongFeedback": "XD meron pa tayo favorite spot tambayan noon haha… dun sa likod ng amphiteater",
-          "revealImages": ["images/reveal5-a.jpg", "images/reveal5-b.jpg", "images/reveal5-c.jpg"],
-          "revealCaption": "Page 5 Memory",
-          "answerExplanation": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun"
-        },
-        {
-          "pageImage": "images/page6.jpg",
-          "pageText": "Then came college—and fate brought Joy and Mike back together again. This time, they became classmates and even more of good friends. They went to classes together…",
-          "question": "In a certain subject PED002, both Mike and Joy were groupmates and had to dance how many types of dances?",
-          "choices": ["One dance", "Two dances", "Three dances", "Four dances"],
-          "correctIndex": 3,
-          "correctFeedback": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance.",
-          "wrongFeedback": "apat yon! namely, ballroom 1, ballroom 2, cariñosa, and pop dance. Wow! xD",
-          "revealImages": [
-            "images/reveal6-a.jpg", "images/reveal6-b.jpg", "images/reveal6-c.jpg", "images/reveal6-d.jpg",
-            "images/reveal6-e.jpg", "images/reveal6-f.jpg", "images/reveal6-g.jpg", "images/reveal6-h.jpg",
-            "images/reveal6-i.jpg", "images/reveal6-j.jpg", "images/reveal6-k.jpg", "images/reveal6-l.jpg", "images/reveal6-m.jpg"
-          ],
-          "revealCaption": "Page 6 Memory",
-          "answerExplanation": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance."
-        },
-        {
-          "pageImage": "images/page7.jpg",
-          "pageText": "… ate with friends …",
-          "question": "After afternoon PE Classes, where do Mike and Joy’s friend go to eat dinner?",
-          "choices": ["Karenderia", "Mamapz", "McDonald’s", "Jollibee"],
-          "correctIndex": 2,
-          "correctFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
-          "wrongFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
-          "revealImages": [
-            "images/reveal7-a.jpg", "images/reveal7-b.jpg", "images/reveal7-c.jpg",
-            "images/reveal7-d.jpg", "images/reveal7-e.jpg", "images/reveal7-f.jpg"
-          ],
-          "revealCaption": "Page 7 Memory",
-          "answerExplanation": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN"
-        },
-        {
-          "pageImage": "images/page8.jpg",
-          "pageText": "traveled places…",
-          "question": "Longest distance place where Joy and Mike already have jogged in Iligan.",
-          "choices": ["Mandulog River", "Anahaw Amphitheatre", "Monte De Amore", "Bayug Island Beach (Mangrove Area)"],
-          "correctIndex": 2,
-          "correctFeedback": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
-          "wrongFeedback": "haha ok lng yan. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
-          "revealImages": [
-            "images/reveal8-a.jpg", "images/reveal8-b.jpg", "images/reveal8-c.jpg", "images/reveal8-d.jpg",
-            "images/reveal8-e.jpg", "images/reveal8-f.jpg", "images/reveal8-g.jpg", "images/reveal8-h.jpg", "images/reveal8-i.jpg"
-          ],
-          "revealCaption": "Page 8 Memory",
-          "answerExplanation": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)"
-        },
-        {
-          "pageImage": "images/page9.jpg",
-          "pageText": "laughed and enjoyed everything to like there was no tomorrow. For the first time in a long time, everything felt so easy, at peace, and so natural… it was as if they were meant to be soulmates.",
-          "question": "Mike and Joy often pray together at Church. What the Name of that church?",
-          "choices": [
-            "Redemptorist Church - Our Mother of Perpetual Help",
-            "Redemptorist Iligan – Sinodal Church",
-            "St. Michael's Cathedral of Iligan City",
-            "Cathedral of St. Michael the Archangel"
-          ],
-          "correctIndex": 0,
-          "correctFeedback": "Miss ko to",
-          "wrongFeedback": "nalito ka? xD",
-          "revealImages": [
-            "images/reveal9-a.jpg", "images/reveal9-b.jpg", "images/reveal9-c.jpg", "images/reveal9-d.jpg", "images/reveal9-e.jpg"
-          ],
-          "revealCaption": "Page 9 Memory",
-          "answerExplanation": "Miss ko to"
-        },
-        {
-          "pageImage": "images/page10.jpg",
-          "pageText": "Until the rumors started. When Joy broke up with her boyfriend, people began whispering that Joy and Mike had been secretly cheating behind her boyfriend's back. When Mike heard about it, his heart broke. Wanting to protect Joy from the cruel judgment of other people, he made the hardest decision—he distanced himself and cut her off to stop the rumors. Joy was crushed, too.",
-          "question": "What’s the first reason why both and Joy and Mike often go to Wet Park?",
-          "choices": [
-            "Engineering Graph Drawing",
-            "Watch Alice and the Borderland",
-            "Have Deep Talks",
-            "Chemical Engineering Final Exam Tutor"
-          ],
-          "correctIndex": 3,
-          "correctFeedback": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe",
-          "wrongFeedback": "yes, nag ganyan man talaga tayu wetpark. Di lang guro ganyan yung first na ginawa naten haha",
-          "revealImages": ["images/reveal10-a.jpg", "images/reveal10-b.jpg"],
-          "revealCaption": "Page 10 Memory",
-          "answerExplanation": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe"
-        },
-        {
-          "pageImage": "images/page11.jpg",
-          "pageText": "For a long time, that wall stayed between them. Mike became trapped in his own fear and insecurity. He was so afraid of what people would say. Yet, even with that distance, their hearts never really left each other. Through good times and bad times, they actually fell deeply…",
-          "revealImages": [
-            "images/reveal11-a.jpg", "images/reveal11-b.jpg", "images/reveal11-c.jpg", "images/reveal11-d.jpg",
-            "images/reveal11-e.jpg", "images/reveal11-f.jpg", "images/reveal11-g.jpg"
-          ],
-          "revealCaption": "Page 11 Memory",
-          "answerExplanation": "Feel mo. Naglaki na kamay q?",
-          "question": "Who has bigger hands?",
-          "choices": ["Joy", "Mike", "Same"],
-          "correctIndex": 2,
-          "correctFeedback": "Feel mo. Naglaki na kamay q?",
-          "wrongFeedback": "WAO. Feel mo mas malaki kamay ko sau?"
-        },
-        {
-          "pageImage": "images/page12.jpg",
-          "pageText": "… and deeply…",
-          "revealImages": [
-            "images/reveal12-a.jpg", "images/reveal12-b.jpg", "images/reveal12-c.jpg", "images/reveal12-d.jpg",
-            "images/reveal12-e.jpg", "images/reveal12-f.jpg", "images/reveal12-g.jpg", "images/reveal12-h.jpg",
-            "images/reveal12-i.jpg", "images/reveal12-j.jpg", "images/reveal12-k.jpg", "images/reveal12-l.jpg",
-            "images/reveal12-m.jpg", "images/reveal12-n.jpg", "images/reveal12-o.jpg", "images/reveal12-p.jpg",
-            "images/reveal12-q.jpg", "images/reveal12-r.jpg", "images/reveal12-s.jpg", "images/reveal12-t.jpg",
-            "images/reveal12-u.jpg", "images/reveal12-v.jpg", "images/reveal12-w.jpg", "images/reveal12-x.jpg",
-            "images/reveal12-y.jpg", "images/reveal12-z.jpg"
-          ],
-          "revealCaption": "Page 12 Memory",
-          "answerExplanation": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
-          "question": "What was the name of the first waterfall Joy and Mike went to?",
-          "choices": ["Tinago Falls", "Pampam Falls", "Longlib Falls", "Kalubihon Falls"],
-          "bonusQuestion": true,
-          "correctIndex": 0,
-          "correctFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
-          "wrongFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA"
-        },
-        {
-          "pageImage": "images/page13.jpg",
-          "pageText": "… and even more deeply…",
-          "question": "Mike and Joy had a date. They went to the cinema and then ate ice cream together! What was the movie they watched and what was that ice cream?",
-          "choices": [
-            "Weathering with You is 天気の子 (Tenki no Ko) and Selecta Supreme Pistachios & Cashews Ice Cream",
-            "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta Supreme Pistachios & Cashews Ice Cream",
-            "Weathering with You is 天気の子 (Tenki no Ko) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream",
-            "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream"
-          ],
-          "correctIndex": 1,
-          "correctFeedback": "Ang galing! xD",
-          "wrongFeedback": "Wala na. Na bali bali niya na xD",
-          "revealImages": [
-            "images/reveal13-a.jpg", "images/reveal13-b.jpg", "images/reveal13-c.jpg", "images/reveal13-d.jpg",
-            "images/reveal13-e.jpg", "images/reveal13-f.jpg", "images/reveal13-g.jpg", "images/reveal13-h.jpg",
-            "images/reveal13-i.jpg", "images/reveal13-j.jpg", "images/reveal13-k.jpg", "images/reveal13-l.jpg", "images/reveal13-m.jpg"
-          ],
-          "revealCaption": "Page 13 Memory",
-          "answerExplanation": "Ang galing! xD"
-        },
-        {
-          "pageImage": "images/page14.jpg",
-          "pageText": "… truly in love with each other.",
-          "question": "Mike and Joy love to go to concerts. What was the band/artist involved on their first concert they got to see when they alone together?",
-          "choices": ["Juan Karlos", "The Juans", "Kitchie Nadal", "Parokya ni Edgar, Skusta Klee, Flow-G"],
-          "correctIndex": 1,
-          "correctFeedback": "Yes! The Juans!",
-          "wrongFeedback": "XD.. If juan karlos pinili mo, enggk. Concerts na tayo lang ang nandun! The Juans ata yon…",
-          "revealImages": [
-            "images/reveal14-a.jpg", "images/reveal14-b.jpg", "images/reveal14-c.jpg", "images/reveal14-d.jpg",
-            "images/reveal14-e.jpg", "images/reveal14-f.jpg", "images/reveal14-g.jpg", "images/reveal14-h.jpg",
-            "images/reveal14-i.jpg", "images/reveal14-j.jpg", "images/reveal14-k.jpg", "images/reveal14-l.jpg",
-            "images/reveal14-m.jpg", "images/reveal14-n.jpg", "images/reveal14-o.jpg", "images/reveal14-p.jpg",
-            "images/reveal14-q.jpg", "images/reveal14-r.jpg", "images/reveal14-s.jpg", "images/reveal14-t.jpg"
-          ],
-          "revealCaption": "Page 14 Memory",
-          "answerExplanation": "Yes! The Juans!"
-        },
-        {
-          "pageImage": "images/page15.jpg",
-          "pageText": "Still, Mike was too scared to put a label on them. He would buy her gifts, then wishes for her not to show them to their friends. He would give her flowers, only to tell her to hide them instead of flexing them. He loved her so much, yet he was terrified of commitment because of his insecurity of judgement. He kept hiding his feelings, pretending to be okay, waiting for a \"right time\" that never came.",
-          "question": "Mike gave Joy two sets of bouquets The first one was for graduation, the second one was for?",
-          "choices": [
-            "Nothing in particular - Just random occasion",
-            "A gift before Joy leaves Iligan",
-            "A congratulatory gift for the Iphone 17 fully paid",
-            "A congratulatory gift for passing the Board Exam"
-          ],
-          "correctIndex": 3,
-          "correctFeedback": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
-          "wrongFeedback": "haha dele pod oi. sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
-          "revealImages": ["images/reveal15-a.jpg", "images/reveal15-b.jpg"],
-          "revealCaption": "Page 15 Memory",
-          "answerExplanation": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha."
-        },
-        {
-          "pageImage": "images/page16.jpg",
-          "pageText": "Day after day, Joy waited in the dark, hoping Mike would finally be brave enough to claim her. Until one day, she got tired of waiting. Heartbroken and exhausted, Joy let go and moved on. Years later, like a lifetime waiting for them slowly fading away, Mike was left all alone with his regrets—realizing too late that his silence cost him the love of his life."
-        }
+              {
+                      "pageImage": "images/page1.jpg",
+                      "pageText": "A long time ago, in elementary school, Joy and Mike saw each other for the very first time. Well, not really \"met.\" They just saw each other from far away during a school event. They were total strangers. Different schools, different neighborhoods, different worlds.",
+                      "question": "What school event did the two usually met?",
+                      "choices": [
+                              "CTAA Meet",
+                              "DSPC",
+                              "MTAP Math Challenge",
+                              "An Interschool Program"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD",
+                      "wrongFeedback": "Hmm. Really? xD. Akala ko MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot. Pero baka mali ako…",
+                      "revealImages": [
+                              "images/reveal1-a.jpg"
+                      ],
+                      "revealCaption": "Page 1 Memory",
+                      "answerExplanation": "Dzah! MTAP Math Challenge pero hindi yung actual competition – anong lang… yung mandatory MTAP classes sa Pilot xD"
+              },
+              {
+                      "pageImage": "images/page2.jpg",
+                      "pageText": "Then, fate started bringing them closer, little by little. They both passed a scholarship and ended up in the same high school. On enrollment day, they saw each other again. At first, they barely talked. Soon, they became good friends—the kind who would randomly call each other's names across the road and sometimes ride home together to their hometown.",
+                      "question": "What school event did the two first saw each once together again when they got to highschool.",
+                      "choices": [
+                              "First Day of Class - we were classmates under Section Diamond!",
+                              "At dormitory, the night before first day of school",
+                              "Somewhere in campus during first day programs",
+                              "Enrollment Day"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
+                      "wrongFeedback": "Ohh.. ala lang. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?",
+                      "revealImages": [
+                              "images/reveal2-a.jpg",
+                              "images/reveal2-b.jpg",
+                              "images/reveal2-c.jpg",
+                              "images/reveal2-d.jpg",
+                              "images/reveal2-e.jpg",
+                              "images/reveal2-f.jpg",
+                              "images/reveal2-g.jpg"
+                      ],
+                      "revealCaption": "Page 2 Memory",
+                      "answerExplanation": "Gaaaling! Yee. I think ikaw yung una kong ate girl na nakita ko na nauna sa amin nung enrollment day. Para ata yon sa interviews?"
+              },
+              {
+                      "pageImage": "images/page3.jpg",
+                      "pageText": "Back then, Mike had a big crush on Kimmy, his childhood friend since elementary. In high school, Kimmy and Joy became close friends. And honestly? At first, Mike only got close to Joy so he could get closer to Kimmy. Meanwhile, Joy had her own life, met a suitor, and eventually got a boyfriend.",
+                      "question": "Who made the first chat?",
+                      "choices": [
+                              "Mike",
+                              "Joy"
+                      ],
+                      "correctIndex": 0,
+                      "correctFeedback": "Ang gAling!",
+                      "wrongFeedback": "Ba deay?",
+                      "revealImages": [
+                              "images/reveal3-a.jpg"
+                      ],
+                      "revealCaption": "Page 3 Memory",
+                      "answerExplanation": "Ang gAling!"
+              },
+              {
+                      "pageImage": "images/page4.jpg",
+                      "pageText": "Years passed, and life hit both of them hard. The world got harder as the fear of uncertainties of college life met them in most unfavorable manner. A worldwide pandemic occurred. Neither of them made it to their dream college. Both are quite entering another crisis in life.",
+                      "question": "During post-pandemic period, what was Mike’ favorite mode of travelling around in Tacurong?",
+                      "choices": [
+                              "Running",
+                              "Walking",
+                              "Biking",
+                              "Commute"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Shucks! Kilalang-kilala!",
+                      "wrongFeedback": "Nice try! XD biker era pa ako neto non haha",
+                      "revealImages": [
+                              "images/reveal4-a.jpg"
+                      ],
+                      "revealCaption": "Page 4 Memory",
+                      "answerExplanation": "Shucks! Kilalang-kilala!"
+              },
+              {
+                      "pageImage": "images/page5.jpg",
+                      "pageText": "Both of them were also hurting in love. Mike got rejected by Kimmy over and over again, so badly that he almost gave up on love. He prayed so hard for someone to save him from his loneliness, secretly hoping it would still be Kimmy. At the same time, Joy was also going through painful problems in her own relationship.",
+                      "question": "Life during college was truly hard. What was Joy and Mike first ever favorite place to relax and escape the stressful life during college?",
+                      "choices": [
+                              "Wet Park",
+                              "Tibanga Shore View",
+                              "Joy’s Boarding House",
+                              "A windy area somewhere behind Anahaw Amphitheatre"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun",
+                      "wrongFeedback": "XD meron pa tayo favorite spot tambayan noon haha… dun sa likod ng amphiteater",
+                      "revealImages": [
+                              "images/reveal5-a.jpg",
+                              "images/reveal5-b.jpg",
+                              "images/reveal5-c.jpg"
+                      ],
+                      "revealCaption": "Page 5 Memory",
+                      "answerExplanation": "wow. Parang di lang ata ako nag enjoy magtambay dun ah haha. Tandaan pa guro tayo ng mga tao na nakatira dun"
+              },
+              {
+                      "pageImage": "images/page6.jpg",
+                      "pageText": "Then came college—and fate brought Joy and Mike back together again. This time, they became classmates and even more of good friends. They went to classes together…",
+                      "question": "In a certain subject PED002, both Mike and Joy were groupmates and had to dance how many types of dances?",
+                      "choices": [
+                              "One dance",
+                              "Two dances",
+                              "Three dances",
+                              "Four dances"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance.",
+                      "wrongFeedback": "apat yon! namely, ballroom 1, ballroom 2, cariñosa, and pop dance. Wow! xD",
+                      "revealImages": [
+                              "images/reveal6-a.jpg",
+                              "images/reveal6-b.jpg",
+                              "images/reveal6-c.jpg",
+                              "images/reveal6-d.jpg",
+                              "images/reveal6-e.jpg",
+                              "images/reveal6-f.jpg",
+                              "images/reveal6-g.jpg",
+                              "images/reveal6-h.jpg",
+                              "images/reveal6-i.jpg",
+                              "images/reveal6-j.jpg",
+                              "images/reveal6-k.jpg",
+                              "images/reveal6-l.jpg",
+                              "images/reveal6-m.jpg", "images/reveal6-n.jpg"
+                      ],
+                      "revealCaption": "Page 6 Memory",
+                      "answerExplanation": "amazing… tandaan mo pa lage. Uu tama ka, namely, ballroom 1, ballroom 2, cariñosa, and pop dance."
+              },
+              {
+                      "pageImage": "images/page7.jpg",
+                      "pageText": "… ate with friends …",
+                      "question": "After afternoon PE Classes, where do Mike and Joy’s friend go to eat dinner?",
+                      "choices": [
+                              "Karenderia",
+                              "Mamapz",
+                              "McDonald’s",
+                              "Jollibee"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
+                      "wrongFeedback": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN",
+                      "revealImages": [
+                              "images/reveal7-a.jpg",
+                              "images/reveal7-b.jpg",
+                              "images/reveal7-c.jpg",
+                              "images/reveal7-d.jpg",
+                              "images/reveal7-e.jpg",
+                              "images/reveal7-f.jpg"
+                      ],
+                      "revealCaption": "Page 7 Memory",
+                      "answerExplanation": "HALOS MAUBOS NA PERA KO SIGI MCDO EVERDAY NYAN"
+              },
+              {
+                      "pageImage": "images/page8.jpg",
+                      "pageText": "traveled places…",
+                      "question": "Longest distance place where Joy and Mike already have jogged in Iligan.",
+                      "choices": [
+                              "Mandulog River",
+                              "Anahaw Amphitheatre",
+                              "Monte De Amore",
+                              "Bayug Island Beach (Mangrove Area)"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
+                      "wrongFeedback": "haha ok lng yan. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)",
+                      "revealImages": [
+                              "images/reveal8-a.jpg",
+                              "images/reveal8-b.jpg",
+                              "images/reveal8-c.jpg",
+                              "images/reveal8-d.jpg",
+                              "images/reveal8-e.jpg",
+                              "images/reveal8-f.jpg",
+                              "images/reveal8-g.jpg",
+                              "images/reveal8-h.jpg",
+                              "images/reveal8-i.jpg"
+                      ],
+                      "revealCaption": "Page 8 Memory",
+                      "answerExplanation": "naks. Mahirap siya actually xD. According to Google Maps, 4.7 km ang layo ng Monte De Amore compared sa 4.6 km ng Bayug Island Beach (Mangrove Area)"
+              },
+              {
+                      "pageImage": "images/page9.jpg",
+                      "pageText": "laughed and enjoyed everything to like there was no tomorrow. For the first time in a long time, everything felt so easy, at peace, and so natural… it was as if they were meant to be soulmates.",
+                      "question": "Mike and Joy often pray together at Church. What the Name of that church?",
+                      "choices": [
+                              "Redemptorist Church - Our Mother of Perpetual Help",
+                              "Redemptorist Iligan – Sinodal Church",
+                              "St. Michael's Cathedral of Iligan City",
+                              "Cathedral of St. Michael the Archangel"
+                      ],
+                      "correctIndex": 0,
+                      "correctFeedback": "Miss ko to",
+                      "wrongFeedback": "nalito ka? xD",
+                      "revealImages": [
+                              "images/reveal9-a.jpg",
+                              "images/reveal9-b.jpg",
+                              "images/reveal9-c.jpg",
+                              "images/reveal9-d.jpg",
+                              "images/reveal9-e.jpg"
+                      ],
+                      "revealCaption": "Page 9 Memory",
+                      "answerExplanation": "Miss ko to"
+              },
+              {
+                      "pageImage": "images/page10.jpg",
+                      "pageText": "Until the rumors started. When Joy broke up with her boyfriend, people began whispering that Joy and Mike had been secretly cheating behind her boyfriend's back. When Mike heard about it, his heart broke. Wanting to protect Joy from the cruel judgment of other people, he made the hardest decision—he distanced himself and cut her off to stop the rumors. Joy was crushed, too.",
+                      "question": "What’s the first reason why both and Joy and Mike often go to Wet Park?",
+                      "choices": [
+                              "Engineering Graph Drawing",
+                              "Watch Alice and the Borderland",
+                              "Have Deep Talks",
+                              "Chemical Engineering Final Exam Tutor"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe",
+                      "wrongFeedback": "yes, nag ganyan man talaga tayu wetpark. Di lang guro ganyan yung first na ginawa naten haha",
+                      "revealImages": [
+                              "images/reveal10-a.jpg",
+                              "images/reveal10-b.jpg"
+                      ],
+                      "revealCaption": "Page 10 Memory",
+                      "answerExplanation": "galing! Yes di ko lang matandaan sinu una naghagad pero nag offer ka mag tutor sa akin para makabawi ako sa CHE101 awwwe"
+              },
+              {
+                      "pageImage": "images/page11.jpg",
+                      "pageText": "For a long time, that wall stayed between them. Mike became trapped in his own fear and insecurity. He was so afraid of what people would say. Yet, even with that distance, their hearts never really left each other. Through good times and bad times, they actually fell deeply…",
+                      "revealImages": [
+                              "images/reveal11-a.jpg",
+                              "images/reveal11-b.jpg",
+                              "images/reveal11-c.jpg",
+                              "images/reveal11-d.jpg",
+                              "images/reveal11-e.jpg",
+                              "images/reveal11-f.jpg",
+                              "images/reveal11-g.jpg"
+                      ],
+                      "revealCaption": "Page 11 Memory",
+                      "answerExplanation": "Feel mo. Naglaki na kamay q?",
+                      "question": "Who has bigger hands?",
+                      "choices": [
+                              "Joy",
+                              "Mike",
+                              "Same"
+                      ],
+                      "correctIndex": 2,
+                      "correctFeedback": "Feel mo. Naglaki na kamay q?",
+                      "wrongFeedback": "WAO. Feel mo mas malaki kamay ko sau?"
+              },
+              {
+                      "pageImage": "images/page12.jpg",
+                      "pageText": "… and deeply…",
+                      "revealImages": [
+                              "images/reveal12-a.jpg",
+                              "images/reveal12-b.jpg",
+                              "images/reveal12-c.jpg",
+                              "images/reveal12-d.jpg",
+                              "images/reveal12-e.jpg",
+                              "images/reveal12-f.jpg",
+                              "images/reveal12-g.jpg",
+                              "images/reveal12-h.jpg",
+                              "images/reveal12-i.jpg",
+                              "images/reveal12-j.jpg",
+                              "images/reveal12-k.jpg",
+                              "images/reveal12-l.jpg",
+                              "images/reveal12-m.jpg",
+                              "images/reveal12-n.jpg",
+                              "images/reveal12-o.jpg",
+                              "images/reveal12-p.jpg",
+                              "images/reveal12-q.jpg",
+                              "images/reveal12-r.jpg",
+                              "images/reveal12-s.jpg",
+                              "images/reveal12-t.jpg",
+                              "images/reveal12-u.jpg",
+                              "images/reveal12-v.jpg",
+                              "images/reveal12-w.jpg",
+                              "images/reveal12-x.jpg",
+                              "images/reveal12-y.jpg",
+                              "images/reveal12-z.jpg"
+                      ],
+                      "revealCaption": "Page 12 Memory",
+                      "answerExplanation": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
+                      "question": "What was the name of the first waterfall Joy and Mike went to?",
+                      "choices": [
+                              "Tinago Falls",
+                              "Pampam Falls",
+                              "Longlib Falls",
+                              "Kalubihon Falls"
+                      ],
+                      "bonusQuestion": true,
+                      "correctIndex": 0,
+                      "correctFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA",
+                      "wrongFeedback": "Bonus nlang, di ko alam ano name ng falls gipuntahan natin non HAHAHA"
+              },
+              {
+                      "pageImage": "images/page13.jpg",
+                      "pageText": "… and even more deeply…",
+                      "question": "Mike and Joy had a date. They went to the cinema and then ate ice cream together! What was the movie they watched and what was that ice cream?",
+                      "choices": [
+                              "Weathering with You is 天気の子 (Tenki no Ko) and Selecta Supreme Pistachios & Cashews Ice Cream",
+                              "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta Supreme Pistachios & Cashews Ice Cream",
+                              "Weathering with You is 天気の子 (Tenki no Ko) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream",
+                              "Suzume is すずめの戸締まり (Suzume no Tojimari) and Selecta HERSHEY'S Milk Chocolate with Almonds Ice Cream"
+                      ],
+                      "correctIndex": 1,
+                      "correctFeedback": "Ang galing! xD",
+                      "wrongFeedback": "Wala na. Na bali bali niya na xD",
+                      "revealImages": [
+                              "images/reveal13-a.jpg",
+                              "images/reveal13-b.jpg",
+                              "images/reveal13-c.jpg",
+                              "images/reveal13-d.jpg",
+                              "images/reveal13-e.jpg",
+                              "images/reveal13-f.jpg",
+                              "images/reveal13-g.jpg",
+                              "images/reveal13-h.jpg",
+                              "images/reveal13-i.jpg",
+                              "images/reveal13-j.jpg",
+                              "images/reveal13-k.jpg",
+                              "images/reveal13-l.jpg",
+                              "images/reveal13-m.jpg"
+                      ],
+                      "revealCaption": "Page 13 Memory",
+                      "answerExplanation": "Ang galing! xD"
+              },
+              {
+                      "pageImage": "images/page14.jpg",
+                      "pageText": "… truly in love with each other.",
+                      "question": "Mike and Joy love to go to concerts. What was the band/artist involved on their first concert they got to see when they alone together?",
+                      "choices": [
+                              "Juan Karlos",
+                              "The Juans",
+                              "Kitchie Nadal",
+                              "Parokya ni Edgar, Skusta Klee, Flow-G"
+                      ],
+                      "correctIndex": 1,
+                      "correctFeedback": "Yes! The Juans!",
+                      "wrongFeedback": "XD.. If juan karlos pinili mo, enggk. Concerts na tayo lang ang nandun! The Juans ata yon…",
+                      "revealImages": [
+                              "images/reveal14-a.jpg",
+                              "images/reveal14-b.jpg",
+                              "images/reveal14-c.jpg",
+                              "images/reveal14-d.jpg",
+                              "images/reveal14-e.jpg",
+                              "images/reveal14-f.jpg",
+                              "images/reveal14-g.jpg",
+                              "images/reveal14-h.jpg",
+                              "images/reveal14-i.jpg",
+                              "images/reveal14-j.jpg",
+                              "images/reveal14-k.jpg",
+                              "images/reveal14-l.jpg",
+                              "images/reveal14-m.jpg",
+                              "images/reveal14-n.jpg",
+                              "images/reveal14-o.jpg",
+                              "images/reveal14-p.jpg",
+                              "images/reveal14-q.jpg",
+                              "images/reveal14-r.jpg",
+                              "images/reveal14-s.jpg",
+                              "images/reveal14-t.jpg"
+                      ],
+                      "revealCaption": "Page 14 Memory",
+                      "answerExplanation": "Yes! The Juans!"
+              },
+              {
+                      "pageImage": "images/page15.jpg",
+                      "pageText": "Still, Mike was too scared to put a label on them. He would buy her gifts, then wishes for her not to show them to their friends. He would give her flowers, only to tell her to hide them instead of flexing them. He loved her so much, yet he was terrified of commitment because of his insecurity of judgement. He kept hiding his feelings, pretending to be okay, waiting for a \"right time\" that never came.",
+                      "question": "Mike gave Joy two sets of bouquets The first one was for graduation, the second one was for?",
+                      "choices": [
+                              "Nothing in particular - Just random occasion",
+                              "A gift before Joy leaves Iligan",
+                              "A congratulatory gift for the Iphone 17 fully paid",
+                              "A congratulatory gift for passing the Board Exam"
+                      ],
+                      "correctIndex": 3,
+                      "correctFeedback": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
+                      "wrongFeedback": "haha dele pod oi. sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha.",
+                      "revealImages": [
+                              "images/reveal15-a.jpg",
+                              "images/reveal15-b.jpg"
+                      ],
+                      "revealCaption": "Page 15 Memory",
+                      "answerExplanation": "Yes! sorry, alam ko medyo late ko na nabigay ang flower sa’yo nung nakapasa ka. Dapat nung nagpunta pa ako sa’yo CDO yun nabigay TT pero sana na enjoy mo paren yung late flowers haha."
+              },
+              {
+                      "pageImage": "images/page16.jpg",
+                      "pageText": "Day after day, Joy waited in the dark, hoping Mike would finally be brave enough to claim her. Until one day, she got tired of waiting. Heartbroken and exhausted, Joy let go and moved on. Years later, like a lifetime waiting for them slowly fading away, Mike was left all alone with his regrets—realizing too late that his silence cost him the love of his life."
+              }
       ],
 
       scoreFeedback: {
@@ -2165,7 +2589,7 @@
     const musicToggleBtn = document.getElementById("music-toggle-btn");
     const musicLabel = document.getElementById("music-status-label");
 
-    let activeTrackIndex = 1;
+    let activeTrackIndex = 1; // 1 = music/song1.mp3, 2 = music/song2.mp3
     let isMuted = false;
     let videoPopupOpen = false;
     let musicStarted = false;
@@ -2244,6 +2668,7 @@
           musicStarted = true;
           applyMuteVisualState();
         }).catch(() => {
+          // Browser blocked autoplay before user interaction; will unlock on first click/tap
           applyMuteVisualState();
         });
       }
@@ -2270,12 +2695,14 @@
         return;
       }
 
+      // Smoothly fade out Song 1, swap source to Song 2 at 0 volume, then fade in Song 2
       fadeAudioVolume(0, fadeDuration, () => {
         loadAndPlayTrack(2, true, 0);
         fadeAudioVolume(STORY_CONFIG.backgroundSongVolume, fadeDuration);
       });
     }
 
+    // Attempt default start of music/song1.mp3 on page load
     window.addEventListener("DOMContentLoaded", () => {
       loadAndPlayTrack(1, false);
       const coverImg = document.getElementById("book-cover-img");
@@ -2295,6 +2722,7 @@
       }
     });
 
+    // Unlock music/song1.mp3 on first interaction if browser delayed autoplay
     function unlockDefaultSongOnFirstInteraction(e) {
       if (e.target.closest("#music-toggle-btn")) return;
       if (!musicStarted) {
@@ -2308,6 +2736,7 @@
     document.addEventListener("pointerdown", unlockDefaultSongOnFirstInteraction);
     document.addEventListener("keydown", unlockDefaultSongOnFirstInteraction);
 
+    // Toggle mute/unmute via bottom-right pill
     musicToggleBtn.addEventListener("click", () => {
       if (videoPopupOpen) return;
       if (!musicStarted) {
@@ -2323,7 +2752,7 @@
        ========================================================================= */
     let currentPageIndex = 0;
     let visitedPages = new Set([0]);
-    let completedPages = new Set();
+    let completedPages = new Set(); // Pages where Q&A + background image stack already happened once
     let score = 0;
     let yesClickCount = 0;
     let stackedPhotoCount = 0;
@@ -2383,7 +2812,7 @@
       triggerNotebookWobble();
     }
 
-    // Roulette & Clue Game
+    // Step 1 -> Step 1.2 (Scrambled Letters with Clues) -> Step 1.5 (Gift Roulette) -> Step 2 (Book Story)
     const rouletteWheel = document.getElementById("roulette-wheel");
     const rouletteStatusText = document.getElementById("roulette-status-text");
     const rouletteCenterIcon = document.getElementById("roulette-center-icon");
@@ -2415,6 +2844,9 @@
       rouletteCenterIcon.textContent = "🎡";
       rouletteStatusText.textContent = "Spinning the Christmas gift roulette...";
 
+      // In CSS conic-gradient, 0deg is top (12 o'clock).
+      // The mystery slice (s2) spans 120deg..180deg with its center at 150deg.
+      // Rotating clockwise by 210deg brings 150deg + 210deg = 360deg (0deg) directly under the top 🔻 arrow.
       const extraSpins = 5 * 360;
       const targetMod = 210;
       rouletteSpinDeg += extraSpins + ((targetMod - (rouletteSpinDeg % 360) + 360) % 360);
@@ -2431,6 +2863,7 @@
       }, 3150);
     }
 
+    // Scrambled Letters Mini-Game Setup
     const SCRAMBLE_TARGET_WORD = "DIARY";
     const SCRAMBLE_LETTERS = ["R", "A", "D", "Y", "I"];
     const scrambleSlotsRow = document.getElementById("scramble-slots-row");
@@ -2497,7 +2930,9 @@
       }
     }
 
-    document.getElementById("scramble-clear-btn").addEventListener("click", initScrambleGame);
+    document.getElementById("scramble-clear-btn").addEventListener("click", () => {
+      initScrambleGame();
+    });
 
     document.getElementById("scramble-hint-btn").addEventListener("click", () => {
       clueFeedbackText.style.color = "var(--ink-black)";
@@ -2551,6 +2986,7 @@
       triggerNotebookWobble();
     }
 
+    // Step 2: Done reading -> Open Trivia Pop-up
     const triviaModal = document.getElementById("trivia-modal");
     const questionView = document.getElementById("modal-question-view");
     const revealView = document.getElementById("modal-reveal-view");
@@ -2573,11 +3009,13 @@
     document.getElementById("done-reading-btn").addEventListener("click", () => {
       const page = STORY_CONFIG.pages[currentPageIndex];
 
+      // Pages without an interactable question (e.g. Page 16) proceed straight ahead
       if (!page.question || !Array.isArray(page.choices) || page.choices.length === 0) {
         advanceFromStoryPage();
         return;
       }
 
+      // Do not repeat Q&A or background image stacking if this page was already completed once
       if (completedPages.has(currentPageIndex)) {
         advanceFromStoryPage();
         return;
@@ -2620,6 +3058,7 @@
       }).filter((m) => Boolean(m.src));
     }
 
+    // Step 3: Handle answer -> Reveal 1 or more memory images + explanation + Stack all in background
     function handleAnswerSelection(selectedIndex) {
       if (completedPages.has(currentPageIndex)) return;
       completedPages.add(currentPageIndex);
@@ -2690,15 +3129,24 @@
     }
 
     const SPREAD_ZONES = [
-      { left: 3,  top: 7,  rot: -10 }, { left: 19, top: 6,  rot: 7 },
-      { left: 73, top: 7,  rot: 9 },   { left: 86, top: 10, rot: -8 },
-      { left: 2,  top: 32, rot: -6 },  { left: 87, top: 34, rot: 6 },
-      { left: 4,  top: 58, rot: 8 },   { left: 85, top: 59, rot: -9 },
-      { left: 3,  top: 78, rot: -7 },  { left: 21, top: 80, rot: 6 },
-      { left: 71, top: 79, rot: -6 },  { left: 86, top: 77, rot: 10 },
-      { left: 12, top: 20, rot: 5 },   { left: 79, top: 21, rot: -5 },
-      { left: 11, top: 47, rot: -4 },  { left: 81, top: 48, rot: 5 },
-      { left: 13, top: 69, rot: 4 },   { left: 78, top: 68, rot: -4 }
+      { left: 3,  top: 7,  rot: -10 },
+      { left: 19, top: 6,  rot: 7 },
+      { left: 73, top: 7,  rot: 9 },
+      { left: 86, top: 10, rot: -8 },
+      { left: 2,  top: 32, rot: -6 },
+      { left: 87, top: 34, rot: 6 },
+      { left: 4,  top: 58, rot: 8 },
+      { left: 85, top: 59, rot: -9 },
+      { left: 3,  top: 78, rot: -7 },
+      { left: 21, top: 80, rot: 6 },
+      { left: 71, top: 79, rot: -6 },
+      { left: 86, top: 77, rot: 10 },
+      { left: 12, top: 20, rot: 5 },
+      { left: 79, top: 21, rot: -5 },
+      { left: 11, top: 47, rot: -4 },
+      { left: 81, top: 48, rot: 5 },
+      { left: 13, top: 69, rot: 4 },
+      { left: 78, top: 68, rot: -4 }
     ];
 
     function reflowBackgroundStackSpread() {
@@ -2718,6 +3166,7 @@
         const zone = SPREAD_ZONES[idx % SPREAD_ZONES.length];
         const cycle = Math.floor(idx / SPREAD_ZONES.length);
 
+        // Golden-angle jitter so repeated cycles fan out instead of stacking identically
         const angle = idx * 2.39996;
         const radius = cycle === 0 ? 0 : Math.min(46, cycle * 16);
         const jitterX = Math.cos(angle) * radius;
@@ -2726,6 +3175,7 @@
         let leftPx = (zone.left / 100) * vw + jitterX;
         let topPx = (zone.top / 100) * vh + jitterY;
 
+        // Keep cards pushed gently toward outer margins on wide screens so the center notebook stays readable
         if (vw > 920) {
           const centerStart = vw * 0.27;
           const centerEnd = vw * 0.73 - cardW;
@@ -2797,11 +3247,13 @@
       }
     });
 
+    // Step 4: Next page OR Score Tally (Switches to music/song2.mp3 after configured page is finished!)
     document.getElementById("next-page-btn").addEventListener("click", () => {
       triviaModal.classList.remove("open");
       advanceFromStoryPage();
     });
 
+    // Step 5: Tally score and personalized feedback
     function showScoreScreen() {
       const total = STORY_CONFIG.pages.length;
       document.getElementById("final-score-text").textContent = `${score}/${total}`;
@@ -2818,6 +3270,7 @@
       showScreen("score");
     }
 
+    // Step 6: Playful Yes / No Button Logic with 5-second delay before Step 7
     const replyBubble = document.getElementById("yes-reply-bubble");
     const btnYes = document.getElementById("btn-like-yes");
     const btnNo = document.getElementById("btn-like-no");
@@ -2890,6 +3343,7 @@
       }
     });
 
+
     /* =========================================================================
        MINIMIZE / RESTORE NOTEBOOK TO VIEW BACKGROUND PICS
        ========================================================================= */
@@ -2900,6 +3354,7 @@
     let isNotebookMinimized = false;
 
     function updateMinimizeButtonVisibility() {
+      // Show minimize button once at least 1 background photo is stacked (or anytime after Step 1)
       if (stackedPhotoCount > 0) {
         toggleMinimizeBtn.classList.add("visible");
       }
@@ -2985,7 +3440,7 @@
     function setNotebookMinimized(minimized) {
       isNotebookMinimized = minimized;
       if (isNotebookMinimized) {
-        maximizedPageKey = null;
+        maximizedPageKey = null; // Minimize all pages by default
         notebookCard.classList.add("minimized");
         document.body.classList.add("viewing-bg-pics");
         renderGroupedPagePhotos();
@@ -3040,10 +3495,11 @@
       }
     });
 
-    // Step 8: YouTube Unlisted Video Pop-up Modal
+    // Step 8: YouTube Unlisted Video Pop-up Modal (Mutes music while open, unmutes when closed)
     const videoModal = document.getElementById("video-modal");
     const youtubeIframe = document.getElementById("youtube-iframe");
     let wasMutedBeforeVideo = false;
+
     let wasPlayingBeforeVideo = false;
 
     document.getElementById("open-video-btn").addEventListener("click", () => {
